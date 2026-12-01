@@ -1,0 +1,3195 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLV-EX | Think, Build and Solve.</title>
+  <link id="solvex-favicon" rel="icon" type="image/png" href="favicon.png" />
+  <meta name="description" content="SOLV-EX solves complex real-world problems with simple, innovative, and reliable solutions—delivering high-quality value, sustainable growth, and lasting impact." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            solvex: {
+              slate: '#243242',
+              dark: '#0B0F17',
+              cyan: '#00AEEF',
+              royal: '#0054A6',
+              orange: '#F58220',
+              amber: '#FBB040',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(36, 50, 66, 0.08)',
+            'glow-cyan': '0 10px 30px -5px rgba(0, 174, 239, 0.28)',
+            'glow-orange': '0 10px 30px -5px rgba(245, 130, 32, 0.28)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .bg-grid-slate {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(36, 50, 66, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36, 50, 66, 0.045) 1px, transparent 1px);
+    }
+    .bg-grid-dark {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+    .page-view {
+      animation: fadeSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F8FAFC; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#00AEEF] selection:text-white flex flex-col min-h-screen">
+
+  <!-- =====================================================================
+       SITE-WIDE ANNOUNCEMENT RIBBON (EDITABLE VIA ADMIN COMMAND CENTER)
+  ====================================================================== -->
+  
+    
+      
+    
+  </div>
+
+  <!-- =====================================================================
+       STICKY GLASSMORPHIC NAVIGATION HEADER (EXACT SOLV-EX LOGO TOP-LEFT)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 transition-all">
+    <div class="h-1 w-full bg-gradient-to-r from-[#243242] via-[#00AEEF] to-[#F58220]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- TOP-LEFT EXACT SOLV-EX SVG LOGO -->
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center group focus:outline-none shrink-0" aria-label="SOLV-EX Home">
+          <svg class="h-12 sm:h-14 w-auto transition-transform duration-200 group-hover:scale-[1.02]" viewBox="0 0 430 122" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="solvex-hdr-title">
+            <title id="solvex-hdr-title">SOLV-EX — Think, Build and Solve.</title>
+            <defs>
+              <linearGradient id="hdr-gear-grad" x1="68" y1="18" x2="152" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00AEEF"/>
+                <stop offset="48%" stop-color="#0054A6"/>
+                <stop offset="76%" stop-color="#E66C1C"/>
+                <stop offset="100%" stop-color="#F58220"/>
+              </linearGradient>
+              <linearGradient id="hdr-bolt-grad" x1="72" y1="84" x2="158" y2="8" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#243242"/>
+                <stop offset="28%" stop-color="#F7941D"/>
+                <stop offset="100%" stop-color="#FBB040"/>
+              </linearGradient>
+              <linearGradient id="hdr-v-grad" x1="205" y1="20" x2="274" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0054A6"/>
+                <stop offset="55%" stop-color="#0088E8"/>
+                <stop offset="100%" stop-color="#00AEEF"/>
+              </linearGradient>
+              <linearGradient id="hdr-x-grad" x1="335" y1="20" x2="412" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F15A24"/>
+                <stop offset="100%" stop-color="#F7941D"/>
+              </linearGradient>
+              <linearGradient id="hdr-swoosh-grad" x1="274" y1="89" x2="412" y2="89" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0054A6"/>
+                <stop offset="52%" stop-color="#00AEEF"/>
+                <stop offset="68%" stop-color="#F58220"/>
+                <stop offset="100%" stop-color="#FBB040"/>
+              </linearGradient>
+            </defs>
+
+            <!-- LETTER S (#243242) -->
+            <path d="M58.5 31.2C54.2 27.6 48.2 25.8 41.5 25.8C34.2 25.8 30.1 28.4 30.1 32.5C30.1 36.8 35.1 38.6 44.2 40.7C57.6 43.8 66.2 48.6 66.2 60.8C66.2 74.2 55.1 82.4 38.8 82.4C27.2 82.4 17.5 78.8 11.2 73.1L18.4 62.6C23.8 67.2 31.1 70.1 38.9 70.1C46.8 70.1 51.3 67.1 51.3 62.3C51.3 57.8 46.7 55.7 37.3 53.5C24.2 50.4 15.2 45.8 15.2 33.7C15.2 20.8 26.1 13.5 41.6 13.5C51.4 13.5 59.8 16.2 65.8 20.9L58.5 31.2Z" fill="#243242"/>
+
+            <!-- LETTER O: Blue-to-Orange Mechanical Gear + Upward Lightning Bolt Arrow -->
+            <g>
+              <path d="M114.2 14.2L117.6 21.1C120.4 21.6 123.1 22.5 125.6 23.7L131.8 19.2L139.2 25.4L134.8 31.6L124.2 42.2C121.6 36.4 115.8 32.4 109.0 32.4C99.8 32.4 92.4 39.8 92.4 49.0C92.4 53.1 93.9 56.9 96.4 59.8L86.4 69.8C84.2 67.6 82.3 65.1 80.8 62.3L73.5 64.5L69.8 55.5L76.6 51.9C76.2 49.1 76.2 46.2 76.7 43.4L70.0 39.6L74.0 30.7L81.3 33.1C83.1 30.6 85.2 28.4 87.6 26.6L85.4 19.2L94.3 15.5L98.0 22.2C100.8 21.6 103.7 21.4 106.6 21.6L110.2 14.2H114.2Z" fill="url(#hdr-gear-grad)"/>
+              <path d="M144.6 34.4L149.2 42.9L142.4 46.6C142.8 49.4 142.7 52.3 142.2 55.1L148.9 59.0L144.8 67.9L137.5 65.4C135.7 67.9 133.5 70.0 131.1 71.8L133.2 79.2L124.3 82.9L120.6 76.2C117.8 76.8 114.9 77.0 112.0 76.7L108.3 83.6L98.8 82.3L99.9 74.7C97.8 73.9 95.8 72.9 93.9 71.7L103.6 62.0C105.3 62.8 107.1 63.2 109.0 63.2C118.2 63.2 125.6 55.8 125.6 46.6C125.6 44.6 125.2 42.7 124.6 40.9L138.6 26.9L144.6 34.4Z" fill="url(#hdr-gear-grad)"/>
+              <path d="M74.5 85.5L106.8 47.2H97.5L135.8 15.2L131.0 11.2L155.5 5.5L147.8 29.5L143.0 25.4L112.2 53.5H121.6L74.5 85.5Z" fill="url(#hdr-bolt-grad)"/>
+            </g>
+
+            <!-- LETTER L (#243242) -->
+            <path d="M162.5 15.2H177.8V68.6H209.2V81.2H162.5V15.2Z" fill="#243242"/>
+
+            <!-- LETTER V (Royal-to-Cyan Gradient with Sharp Cyan Arrow Tip) -->
+            <path d="M204.5 15.2H221.4L237.8 61.5L254.2 15.2H250.2L271.5 4.5L269.2 28.4L264.6 24.8L244.8 81.2H230.2L204.5 15.2Z" fill="url(#hdr-v-grad)"/>
+
+            <!-- LETTER E (Orange Top & Bottom Strokes + Slate Middle Bar) -->
+            <g>
+              <path d="M281.5 15.2H333.5V27.6H296.6V39.2H281.5V15.2Z" fill="#F58220"/>
+              <rect x="273.5" y="42.4" width="54.5" height="12.2" fill="#243242"/>
+              <path d="M281.5 57.8H296.6V68.8H334.2V81.2H281.5V57.8Z" fill="#F58220"/>
+            </g>
+
+            <!-- LETTER X (Orange-to-Amber Gradient) -->
+            <path d="M342.2 15.2H360.4L376.8 39.2L393.4 15.2H411.2L386.2 47.6L412.8 81.2H394.4L376.6 56.4L358.8 81.2H340.8L367.2 47.6L342.2 15.2Z" fill="url(#hdr-x-grad)"/>
+
+            <!-- Tapering Cyan-and-Orange Swoosh Line Beneath EX -->
+            <path d="M276 89.5C318 88.2 365 85.8 412.5 85.2L408.2 89.8C364 89.8 318 90.2 276 89.5Z" fill="url(#hdr-swoosh-grad)"/>
+
+            <!-- SLOGAN -->
+            <text x="215" y="110" text-anchor="middle" fill="#243242" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="16.2" letter-spacing="2.3">THINK, BUILD AND SOLVE.</text>
+          </svg>
+        </a>
+
+        <!-- DESKTOP PRIMARY NAVIGATION -->
+        <nav class="hidden xl:flex items-center space-x-1" aria-label="Main Navigation">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0054A6] hover:bg-slate-100/80 transition-colors">Home</button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0054A6] hover:bg-slate-100/80 transition-colors">About</button>
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0054A6] hover:bg-slate-100/80 transition-colors">Products & Solutions</button>
+          <button onclick="navigateTo('cases')" data-nav="cases" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0054A6] hover:bg-slate-100/80 transition-colors">Case Studies</button>
+          <button onclick="navigateTo('insights')" data-nav="insights" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0054A6] hover:bg-slate-100/80 transition-colors">Innovation Hub</button>
+          <button onclick="navigateTo('careers')" data-nav="careers" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0054A6] hover:bg-slate-100/80 transition-colors">Careers</button>
+          <button onclick="navigateTo('docs')" data-nav="docs" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0054A6] hover:bg-slate-100/80 transition-colors">Docs & FAQ</button>
+          <button onclick="navigateTo('join')" data-nav="join" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0054A6] hover:bg-slate-100/80 transition-colors">Join Us</button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0054A6] hover:bg-slate-100/80 transition-colors">Contact</button>
+        </nav>
+
+        <!-- TOP-RIGHT MEMBER / ADMIN PORTAL BUTTON -->
+        <div id="header-auth-controls" class="hidden xl:flex items-center space-x-2"></div>
+
+        <!-- MOBILE NAVIGATION CONTROLS -->
+        <div class="flex items-center gap-2 xl:hidden">
+          <button id="mobile-portal-btn" onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl text-xs font-bold text-white bg-[#243242]">
+            Member / Admin Portal
+          </button>
+          <button onclick="toggleMobileMenu()" type="button" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#00AEEF]" aria-label="Toggle Menu">
+            <svg id="mobile-icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <svg id="mobile-icon-close" class="hidden w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobile-menu-drawer" class="hidden xl:hidden bg-white border-b border-slate-200 shadow-xl">
+      <div class="px-4 pt-3 pb-6 space-y-3 max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="navigateTo('home'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Home</button>
+          <button onclick="navigateTo('about'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">About</button>
+          <button onclick="navigateTo('services'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Products & Solutions</button>
+          <button onclick="navigateTo('cases'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Case Studies</button>
+          <button onclick="navigateTo('insights'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Innovation Hub</button>
+          <button onclick="navigateTo('careers'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Careers</button>
+          <button onclick="navigateTo('docs'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Docs & FAQ</button>
+          <button onclick="navigateTo('join'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Join Us</button>
+          <button onclick="navigateTo('contact'); toggleMobileMenu(false)" class="text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100 col-span-2">Contact SOLV-EX</button>
+        </div>
+        <div id="mobile-drawer-auth" class="border-t border-slate-100 pt-3 flex flex-col gap-2"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION CONTAINER (NO ALERT/CONFIRM USED ANYWHERE) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       MAIN APPLICATION VIEWS
+  ====================================================================== -->
+  <main class="flex-grow">
+
+    <!-- ===================================================================
+         1. HOME PAGE
+    ==================================================================== -->
+    <section id="view-home" class="page-view">
+      <!-- HERO SECTION -->
+      <div class="relative overflow-hidden bg-white bg-grid-slate border-b border-slate-200/80">
+        <div class="pointer-events-none absolute -top-24 right-0 w-[34rem] h-[34rem] rounded-full bg-[#00AEEF]/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#F58220]/10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-7">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#243242] text-white text-xs font-semibold tracking-wide shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-[#F58220] animate-pulse"></span>
+                <span>SOLV-EX • THINK, BUILD AND SOLVE.</span>
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-[3.3rem] font-extrabold text-[#243242] tracking-tight leading-[1.12]">
+                Turning Complex Real-World Problems Into <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0054A6] via-[#00AEEF] to-[#F58220]">Seamless, Forward-Looking Progress.</span>
+              </h1>
+
+              <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
+                SOLV-EX solves complex real-world problems through simple, innovative, reliable, and dependable solutions—delivering high-quality value, sustainable growth, and lasting impact.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <button onclick="navigateTo('services')" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-[#F58220] to-[#FBB040] hover:opacity-95 shadow-glow-orange transition-all">
+                  <span>Explore Products & Solutions</span>
+                  <span>&rarr;</span>
+                </button>
+                <button onclick="navigateTo('contact')" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-bold text-[#243242] bg-white border-2 border-slate-200 hover:border-[#0054A6] hover:text-[#0054A6] shadow-sm transition-all">
+                  <span>Get Solution / Request Quote</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Think-Build-Solve Blueprint Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-[#0B0F17] text-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-800 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#00AEEF] via-[#0054A6] to-[#F58220]"></div>
+                <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span class="font-mono text-xs uppercase tracking-wider text-slate-300">SOLV-EX METHODOLOGY</span>
+                  </div>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-slate-800 text-[#00AEEF] border border-slate-700">ACTIVE</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 my-5 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
+                  <button onclick="setHeroStage('think')" id="hero-btn-think" class="hero-stage-btn py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#0054A6] text-white">01. Think</button>
+                  <button onclick="setHeroStage('build')" id="hero-btn-build" class="hero-stage-btn py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white">02. Build</button>
+                  <button onclick="setHeroStage('solve')" id="hero-btn-solve" class="hero-stage-btn py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white">03. Solve</button>
+                </div>
+
+                <div id="hero-stage-panel" class="space-y-4"></div>
+
+                <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+                  <span class="text-slate-400">Ready to deploy?</span>
+                  <button onclick="navigateTo('contact')" class="font-bold text-[#FBB040] hover:text-white transition-colors">Start a Project &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAPABILITY & SLA BAR -->
+      <div class="bg-[#243242] text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="border-l-2 border-[#00AEEF] pl-4">
+              <div class="text-3xl font-extrabold text-white">99.98%</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-1">Target System Reliability</div>
+            </div>
+            <div class="border-l-2 border-[#F58220] pl-4">
+              <div class="text-3xl font-extrabold text-white">3 Pillars</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-1">Think, Build & Solve Execution</div>
+            </div>
+            <div class="border-l-2 border-[#0054A6] pl-4">
+              <div class="text-3xl font-extrabold text-white">100%</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-1">Client Outcome Ownership</div>
+            </div>
+            <div class="border-l-2 border-[#FBB040] pl-4">
+              <div class="text-3xl font-extrabold text-white">Direct</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-1">Executive Engineering Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS & SOLUTIONS ADVERTISEMENT SPOTLIGHT ON HOME -->
+      <div class="py-20 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#F58220]">Consumer & Enterprise Showcase</span>
+              <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#243242]">SOLV-EX Products & Solutions</h2>
+              <p class="mt-2 text-slate-600 max-w-2xl">Precision-engineered software, automation pipelines, and digital products built to solve everyday and enterprise challenges.</p>
+            </div>
+            <button onclick="navigateTo('services')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#243242] hover:bg-[#0054A6] transition-colors shrink-0">
+              <span>View Full Product Catalog</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+          <div id="home-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+      </div>
+
+      <!-- HOW SOLV-EX WORKS: 3 PILLARS -->
+      <div class="py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#0054A6]">Our Operating Rhythm</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#243242]">Think, Build and Solve.</h2>
+            <p class="mt-3 text-base text-slate-600">Every SOLV-EX solution follows a disciplined three-stage progression from first-principles discovery to dependable production results.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-soft hover:border-[#00AEEF] transition-all">
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-12 h-12 rounded-2xl bg-sky-50 text-[#00AEEF] flex items-center justify-center font-mono font-extrabold text-lg">01</span>
+                <span class="text-xs font-mono uppercase text-slate-400">STRATEGY & DISCOVERY</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-[#243242] mb-3">Think</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">We analyze complex operational bottlenecks from first principles and map crystal-clear, actionable roadmaps.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-soft hover:border-[#0054A6] transition-all">
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-12 h-12 rounded-2xl bg-blue-50 text-[#0054A6] flex items-center justify-center font-mono font-extrabold text-lg">02</span>
+                <span class="text-xs font-mono uppercase text-slate-400">ENGINEERING & DESIGN</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-[#243242] mb-3">Build</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">We engineer modular platforms, intuitive interfaces, and dependable automation pipelines built for real-world durability.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-soft hover:border-[#F58220] transition-all">
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-12 h-12 rounded-2xl bg-orange-50 text-[#F58220] flex items-center justify-center font-mono font-extrabold text-lg">03</span>
+                <span class="text-xs font-mono uppercase text-slate-400">DEPLOYMENT & IMPACT</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-[#243242] mb-3">Solve</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">We deploy into production with rigorous quality verification, training, and ongoing telemetry to guarantee lasting impact.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LATEST INNOVATION HUB UPDATES -->
+      <div class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#0054A6]">Innovation Hub</span>
+              <h2 class="mt-2 text-3xl font-extrabold text-[#243242]">Latest Product Updates & Insights</h2>
+            </div>
+            <button onclick="navigateTo('insights')" class="inline-flex items-center gap-2 text-sm font-bold text-[#0054A6] hover:text-[#F58220] transition-colors">
+              <span>Explore All Updates</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+          <div id="home-insights-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. ABOUT US PAGE (MISSION, VISION, LONG-FORM NARRATIVE, CEO & 12 ROLES)
+    ==================================================================== -->
+    <section id="view-about" class="page-view hidden">
+      <div class="bg-[#243242] text-white py-16 sm:py-20 bg-grid-dark border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-[#00AEEF] text-xs font-bold uppercase tracking-wider mb-4">About SOLV-EX</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
+            Clarity Over Complexity. Engineered for Lasting Impact.
+          </h1>
+          <p class="mt-4 text-lg text-slate-300 leading-relaxed max-w-3xl">
+            Guided by our slogan—<strong class="text-white">Think, Build and Solve</strong>—SOLV-EX partners with organizations and everyday users to transform intricate challenges into simple, dependable progress.
+          </p>
+        </div>
+      </div>
+
+      <!-- EXACT APPROVED MISSION & VISION CARDS -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border-t-4 border-[#00AEEF]">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-xl bg-sky-50 text-[#0054A6] flex items-center justify-center font-mono font-extrabold text-sm">01</span>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#0054A6]">Our Mission</span>
+            </div>
+            <p class="text-lg sm:text-xl font-bold text-[#243242] leading-relaxed">
+              "To solve complex real-world problems through simple, innovative, reliable, and dependable solutions that deliver high-quality value, sustainable growth, and lasting impact."
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border-t-4 border-[#F58220]">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-xl bg-orange-50 text-[#F58220] flex items-center justify-center font-mono font-extrabold text-sm">02</span>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#F58220]">Our Vision</span>
+            </div>
+            <p class="text-lg sm:text-xl font-bold text-[#243242] leading-relaxed">
+              "To become the most trusted global name in smart problem-solving—recognized for turning intricate challenges into seamless, forward-looking progress."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LONG-FORM ABOUT US NARRATIVE -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-7 space-y-10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#0054A6]">Who We Are</span>
+              <h2 class="mt-2 text-3xl font-extrabold text-[#243242]">Built on Clarity, Precision, and Purpose</h2>
+              <p class="mt-4 text-base text-slate-600 leading-relaxed">
+                SOLV-EX is an innovation-driven solutions company built on a straightforward conviction: the best answers to complex problems are clear, practical, and built to last. In a world where organizations and everyday consumers often face tangled workflows, operational bottlenecks, and rapidly shifting demands, we step in to bring structure, fresh thinking, and dependable execution.
+              </p>
+              <p class="mt-4 text-base text-slate-600 leading-relaxed">
+                At SOLV-EX, we believe true innovation is measured by the real-world value it creates. Every product we launch and every system we architect is designed to strip away unnecessary friction, strengthen reliability, and empower people and businesses to move boldly forward.
+              </p>
+            </div>
+
+            <div class="border-t border-slate-200 pt-10">
+              <span class="text-xs font-bold uppercase tracking-widest text-[#F58220]">What We Do</span>
+              <h2 class="mt-2 text-3xl font-extrabold text-[#243242]">From Complex Challenges to Practical Breakthroughs</h2>
+              <p class="mt-4 text-base text-slate-600 leading-relaxed">
+                We partner with ambitious businesses, institutions, and everyday innovators to analyze intricate challenges from first principles and engineer tailored solutions that work seamlessly in practice. Rather than overcomplicating issues with unnecessary layers, our approach focuses on simplicity, precision, and measurable results—helping our clients save time, unlock new opportunities, and achieve sustainable growth.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-soft space-y-5">
+              <h3 class="text-2xl font-extrabold text-[#243242]">Why SOLV-EX</h3>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="font-bold text-[#243242] mb-1">Clarity Over Complexity</div>
+                <p class="text-sm text-slate-600 leading-relaxed">We strip away friction to design intuitive, workable systems that teams and consumers adopt effortlessly.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="font-bold text-[#243242] mb-1">Built for Reliability</div>
+                <p class="text-sm text-slate-600 leading-relaxed">Every solution is engineered for real-world durability, security, and dependable performance—not short-term fixes.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="font-bold text-[#243242] mb-1">Forward-Looking Execution</div>
+                <p class="text-sm text-slate-600 leading-relaxed">We combine disciplined strategy with creative innovation so our partners stay ahead of what comes next.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXECUTIVE LEADERSHIP SPOTLIGHT (LUCAS NAWAKAN - CEO) -->
+        <div class="mt-20 pt-16 border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#F58220]">Executive Leadership</span>
+              <h2 class="mt-2 text-3xl font-extrabold text-[#243242]">SOLV-EX Leadership</h2>
+            </div>
+            <button onclick="navigateTo('join')" class="inline-flex items-center gap-2 text-xs font-bold text-[#0054A6] hover:text-[#F58220]">
+              <span>Join the SOLV-EX Team</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+          <div id="about-leadership-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- COMPLETE 12-ROLE ORGANIZATIONAL DIRECTORY (FILTERABLE BY PILLAR) -->
+        <div class="mt-20 pt-16 border-t border-slate-200">
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="inline-block py-1 px-3 rounded-full text-xs font-bold tracking-wider uppercase bg-sky-50 text-[#0054A6] border border-sky-200 mb-3">
+              12-Role Organizational Structure
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-[#243242]">How We Think, Build, and Solve</h2>
+            <p class="mt-3 text-slate-600 text-base">
+              SOLV-EX is structured across Executive Leadership and three execution pillars. Unassigned seats are open for qualified applicants.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2 mb-10" id="about-role-filters">
+            <button onclick="filterAboutRoles('ALL')" data-pillar="ALL" class="about-role-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-[#243242] text-white shadow-sm">All Roles (12)</button>
+            <button onclick="filterAboutRoles('Executive Leadership')" data-pillar="Executive Leadership" class="about-role-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#243242]">Executive Leadership</button>
+            <button onclick="filterAboutRoles('Think Pillar')" data-pillar="Think Pillar" class="about-role-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#00AEEF]">Think Pillar</button>
+            <button onclick="filterAboutRoles('Build Pillar')" data-pillar="Build Pillar" class="about-role-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#0054A6]">Build Pillar</button>
+            <button onclick="filterAboutRoles('Solve Pillar')" data-pillar="Solve Pillar" class="about-role-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#F58220]">Solve Pillar</button>
+          </div>
+
+          <div id="about-roles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. PRODUCTS & SOLUTIONS PAGE (CONSUMER & ENTERPRISE ADVERTISEMENT)
+    ==================================================================== -->
+    <section id="view-services" class="page-view hidden">
+      <div class="bg-gradient-to-br from-[#243242] via-[#0F172A] to-[#0054A6] text-white py-16 sm:py-24 bg-grid-dark border-b border-slate-800 relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-[#F58220]/20 blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[#FBB040] text-xs font-bold uppercase tracking-wider mb-4">
+            SOLV-EX Products & Solutions
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
+            Smart Products & Reliable Solutions Built for Everyday & Enterprise Impact.
+          </h1>
+          <p class="mt-4 text-lg text-slate-200 leading-relaxed max-w-2xl">
+            Explore flagship digital products, intelligent automation suites, and custom software solutions engineered by SOLV-EX to simplify operations and drive sustainable growth.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Search & Category Filter Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
+          <div class="flex flex-wrap gap-2" id="product-category-tabs">
+            <button onclick="setProductCategory('ALL')" data-pcat="ALL" class="pcat-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#243242] text-white">All Solutions</button>
+            <button onclick="setProductCategory('Consumer & Business Tools')" data-pcat="Consumer & Business Tools" class="pcat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#00AEEF]">Consumer & Business Tools</button>
+            <button onclick="setProductCategory('AI & Automation')" data-pcat="AI & Automation" class="pcat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#F58220]">AI & Automation</button>
+            <button onclick="setProductCategory('Enterprise Systems')" data-pcat="Enterprise Systems" class="pcat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#0054A6]">Enterprise Systems</button>
+          </div>
+          <div class="w-full lg:w-80">
+            <input id="product-search-input" oninput="renderProductsCatalog()" type="text" placeholder="Search products, features, audiences..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]" />
+          </div>
+        </div>
+
+        <!-- Products & Solutions Advertisement Cards -->
+        <div id="services-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        <!-- Consumer Value Guarantee Banner -->
+        <div class="mt-16 rounded-3xl bg-white border border-slate-200 p-8 sm:p-10 shadow-soft grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-sky-50 text-[#00AEEF] flex items-center justify-center font-mono font-extrabold shrink-0">01</div>
+            <div>
+              <h4 class="font-extrabold text-[#243242]">Effortless Onboarding</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Clean, intuitive interfaces built so individuals, teams, and organizations start seeing results immediately.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-blue-50 text-[#0054A6] flex items-center justify-center font-mono font-extrabold shrink-0">02</div>
+            <div>
+              <h4 class="font-extrabold text-[#243242]">Dependable Performance</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Architected for speed, data protection, and 99.98% uptime reliability across every deployment.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-orange-50 text-[#F58220] flex items-center justify-center font-mono font-extrabold shrink-0">03</div>
+            <div>
+              <h4 class="font-extrabold text-[#243242]">Direct SOLV-EX Support</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Work directly with SOLV-EX engineers and leadership for custom enhancements and rollout assistance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. CASE STUDIES PAGE (MANAGED BY ADMIN)
+    ==================================================================== -->
+    <section id="view-cases" class="page-view hidden">
+      <div class="bg-[#243242] text-white py-16 sm:py-20 bg-grid-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#FBB040]">Proof of Execution</span>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">Real-World Problems. Measurable Results.</h1>
+          <p class="mt-4 text-lg text-slate-300 max-w-2xl">
+            How SOLV-EX applies the Think, Build, and Solve framework to eliminate operational bottlenecks and deliver lasting impact.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div id="cases-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. INNOVATION HUB PAGE (PRODUCT UPDATES & RESEARCH)
+    ==================================================================== -->
+    <section id="view-insights" class="page-view hidden">
+      <div class="bg-white border-b border-slate-200 py-16 sm:py-20 bg-grid-slate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0054A6]">SOLV-EX Innovation Hub</span>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold text-[#243242] tracking-tight">Product Updates, Research & Insights.</h1>
+          <p class="mt-3 text-base sm:text-lg text-slate-600 max-w-2xl">
+            Official SOLV-EX product announcements, architectural research, and practical problem-solving publications.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. CAREERS PAGE (OPEN ROLES & UNIQUE FORMAL APPLICATIONS)
+    ==================================================================== -->
+    <section id="view-careers" class="page-view hidden">
+      <div class="bg-[#243242] text-white py-16 sm:py-20 bg-grid-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="px-3 py-1 rounded-full bg-sky-500/20 text-[#00AEEF] text-xs font-bold uppercase tracking-wider">Careers at SOLV-EX</span>
+          <h1 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight">Build Solutions That Matter.</h1>
+          <p class="mt-4 text-lg text-slate-300 max-w-2xl">
+            Explore announced open positions across SOLV-EX. Every open role features a dedicated, formal application dossier tailored to that role's exact responsibilities.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <div class="bg-white p-7 rounded-2xl border border-slate-200">
+            <div class="font-mono text-xs font-bold text-[#00AEEF] mb-2">PILLAR 01 // THINK</div>
+            <h3 class="text-lg font-extrabold text-[#243242] mb-1">Strategy & Discovery</h3>
+            <p class="text-sm text-slate-600">First-principles diagnostics, business analysis, and applied R&D.</p>
+          </div>
+          <div class="bg-white p-7 rounded-2xl border border-slate-200">
+            <div class="font-mono text-xs font-bold text-[#0054A6] mb-2">PILLAR 02 // BUILD</div>
+            <h3 class="text-lg font-extrabold text-[#243242] mb-1">Engineering & UX</h3>
+            <p class="text-sm text-slate-600">Systems architecture, software platforms, and human-centered design.</p>
+          </div>
+          <div class="bg-white p-7 rounded-2xl border border-slate-200">
+            <div class="font-mono text-xs font-bold text-[#F58220] mb-2">PILLAR 03 // SOLVE</div>
+            <h3 class="text-lg font-extrabold text-[#243242] mb-1">Delivery & Impact</h3>
+            <p class="text-sm text-slate-600">Reliable rollouts, quality verification, and sustained client growth.</p>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#243242]">Open Positions</h2>
+          <p class="text-sm text-slate-500 mt-1">Select any open position to complete its formal, role-specific application form.</p>
+        </div>
+
+        <div id="careers-jobs-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. DOCS, CHANGELOG & FAQ PAGE
+    ==================================================================== -->
+    <section id="view-docs" class="page-view hidden">
+      <div class="bg-white border-b border-slate-200 py-14 sm:py-16 bg-grid-slate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0054A6]">Documentation & Support</span>
+          <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#243242]">Docs, Changelog & FAQ</h1>
+          <p class="mt-3 text-base text-slate-600 max-w-2xl">Integration guides, platform changelog, and answers to frequently asked questions.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 space-y-6">
+          <h2 class="text-xl font-extrabold text-[#243242]">Frequently Asked Questions</h2>
+          <div id="docs-faq-list" class="space-y-3"></div>
+        </div>
+        <div class="lg:col-span-6 space-y-6">
+          <h2 class="text-xl font-extrabold text-[#243242]">Platform Changelog</h2>
+          <div id="docs-changelog-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. JOIN US PAGE (DIRECT TO ADMIN JOIN REQUESTS QUEUE)
+    ==================================================================== -->
+    <section id="view-join" class="page-view hidden">
+      <div class="bg-gradient-to-br from-[#243242] via-[#0F172A] to-[#0054A6] text-white py-16 sm:py-20 bg-grid-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="px-3 py-1 rounded-full bg-[#F58220] text-white text-xs font-bold uppercase tracking-wider">Join SOLV-EX</span>
+          <h1 class="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">Become Part of SOLV-EX.</h1>
+          <p class="mt-4 text-lg text-slate-200 max-w-2xl">
+            Submit an official Join Us request to collaborate with SOLV-EX as a team member, technical contributor, or strategic partner. All requests are reviewed directly by CEO Lucas Nawakan.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-soft">
+          <h2 class="text-2xl font-extrabold text-[#243242] mb-2">Submit a Join Us Request</h2>
+          <p class="text-sm text-slate-500 mb-6">Provide your details below. Once accepted by the Admin, your SOLV-EX membership will be activated.</p>
+
+          <form id="join-us-form" onsubmit="submitJoinRequest(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name *</label>
+                <input required id="join-name" type="text" placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Address *</label>
+                <input required id="join-email" type="email" placeholder="you@domain.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone Number *</label>
+                <input required id="join-phone" type="tel" placeholder="e.g., 0712 345 678" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Preferred Track / Pillar *</label>
+                <select id="join-track" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]">
+                  <option value="Executive Leadership">Executive Leadership</option>
+                  <option value="Think Pillar (Strategy & Research)">Think Pillar (Strategy & Research)</option>
+                  <option value="Build Pillar (Engineering & Design)">Build Pillar (Engineering & Design)</option>
+                  <option value="Solve Pillar (Delivery & Impact)">Solve Pillar (Delivery & Impact)</option>
+                  <option value="Strategic Partner / Collaborator">Strategic Partner / Collaborator</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Skills, Background & Motivation *</label>
+              <textarea required id="join-bio" rows="4" placeholder="Tell us about your expertise and how you want to contribute to SOLV-EX..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]"></textarea>
+            </div>
+            <button type="submit" class="w-full py-4 px-6 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#243242] to-[#0054A6] hover:opacity-95 shadow-md">
+              Send Join Us Request
+            </button>
+          </form>
+
+          <div id="join-us-success" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900 font-medium">
+            Your Join Us request has been sent to CEO Lucas Nawakan! You can also create a Member Account using the same email to track your status and receive direct messages.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. CONTACT PAGE (OFFICIAL CONTACTS, SOCIALS & ADMIN INBOX FORM)
+    ==================================================================== -->
+    <section id="view-contact" class="page-view hidden">
+      <div class="bg-[#243242] text-white py-16 sm:py-20 bg-grid-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#00AEEF]">Contact SOLV-EX</span>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">Let’s Solve Your Challenge Together.</h1>
+          <p class="mt-4 text-lg text-slate-300 max-w-2xl">
+            Reach out for product inquiries, custom solution quotes, partnerships, or support. Every message goes directly to SOLV-EX leadership.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-soft">
+            <h2 class="text-2xl font-extrabold text-[#243242] mb-2">Send a Direct Message</h2>
+            <p class="text-sm text-slate-500 mb-6">Fill in the form below and our team will respond promptly.</p>
+
+            <form id="contact-page-form" onsubmit="submitContactMessage(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name *</label>
+                  <input required id="contact-name" type="text" placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Address *</label>
+                  <input required id="contact-email" type="email" placeholder="you@domain.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone Number</label>
+                  <input id="contact-phone" type="tel" placeholder="e.g., 0712 345 678" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Product / Solution Interest</label>
+                  <select id="contact-interest" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]"></select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Message Details *</label>
+                <textarea required id="contact-message" rows="4" placeholder="Describe the product you want or the problem you want SOLV-EX to solve..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#243242] to-[#0054A6] hover:opacity-95 shadow-md">
+                Send Message to SOLV-EX &rarr;
+              </button>
+            </form>
+
+            <div id="contact-page-success" class="hidden mt-5 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
+              <div class="font-extrabold mb-1">Message Received by SOLV-EX</div>
+              <p>Thank you for reaching out. Your inquiry has been logged for CEO Lucas Nawakan. You can also reach us directly at <strong>0141212913</strong>.</p>
+            </div>
+          </div>
+
+          <!-- Official SOLV-EX Contact & Social Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft space-y-4">
+              <h3 class="text-lg font-extrabold text-[#243242]">Official SOLV-EX Contacts</h3>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="text-xs font-bold uppercase text-[#0054A6]">Email Address</div>
+                <a href="mailto:lucas.nawakan@mpesafoundationacademy.ac.ke" class="font-bold text-[#243242] hover:text-[#0054A6] text-sm break-all block mt-0.5">
+                  lucas.nawakan@mpesafoundationacademy.ac.ke
+                </a>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="text-xs font-bold uppercase text-[#F58220]">Phone Number</div>
+                <a href="tel:0141212913" class="font-bold text-[#243242] hover:text-[#F58220] text-base block mt-0.5">
+                  0141212913
+                </a>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="text-xs font-bold uppercase text-slate-500 mb-2.5">Official Social Media (@SOLV-EX)</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a href="https://www.youtube.com/@SOLV-EX" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-red-500 text-xs font-bold text-slate-800">
+                    <span class="w-2 h-2 rounded-full bg-red-600"></span><span>YouTube: SOLV-EX</span>
+                  </a>
+                  <a href="https://www.instagram.com/SOLV-EX" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-pink-500 text-xs font-bold text-slate-800">
+                    <span class="w-2 h-2 rounded-full bg-pink-600"></span><span>Instagram: SOLV-EX</span>
+                  </a>
+                  <a href="https://twitter.com/SOLV-EX" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-sky-500 text-xs font-bold text-slate-800">
+                    <span class="w-2 h-2 rounded-full bg-sky-500"></span><span>Twitter/X: SOLV-EX</span>
+                  </a>
+                  <a href="https://www.facebook.com/SOLV-EX" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-600 text-xs font-bold text-slate-800">
+                    <span class="w-2 h-2 rounded-full bg-blue-600"></span><span>Facebook: SOLV-EX</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         10. MEMBER PORTAL (NORMAL SOLV-EX MEMBER DASHBOARD)
+    ==================================================================== -->
+    <section id="view-portal" class="page-view hidden">
+      <div class="bg-[#243242] text-white py-12 bg-grid-dark border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-[#00AEEF] font-mono text-xs font-bold uppercase">SOLV-EX Member Dashboard</span>
+            <h1 id="member-portal-title" class="mt-2 text-2xl sm:text-4xl font-extrabold">Member Portal</h1>
+            <p class="text-sm text-slate-300 mt-1">Manage your profile picture, check your Join Us / Career application status, and message CEO Lucas Nawakan.</p>
+          </div>
+          <button onclick="logoutSession()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-red-600 text-white transition-colors">Sign Out</button>
+        </div>
+      </div>
+      <div id="member-portal-body" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"></div>
+    </section>
+
+    <!-- ===================================================================
+         11. SOLV-EX ADMIN COMMAND CENTER (LUCAS NAWAKAN)
+    ==================================================================== -->
+    <section id="view-admin" class="page-view hidden">
+      <div class="bg-[#0B0F17] text-white py-10 bg-grid-dark border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F58220]/20 text-[#FBB040] font-mono text-xs font-bold uppercase">
+              <span class="w-2 h-2 rounded-full bg-[#F58220] animate-pulse"></span>
+              <span>SOLV-EX ADMIN COMMAND CENTER</span>
+            </div>
+            <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold">Master Website & Operations Control</h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Signed in as <strong class="text-white">Lucas Nawakan</strong> (CEO & System Administrator)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">View Live Website</button>
+            <button onclick="logoutSession()" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600/90 hover:bg-red-600 text-white">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- 8 Admin Command Tabs -->
+        <div class="flex flex-wrap gap-2 pb-6 mb-8 border-b border-slate-200" id="admin-nav-tabs">
+          <button onclick="setAdminTab('join')" data-atab="join" class="atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#243242] text-white">
+            1. Join Us Requests <span id="cnt-join" class="ml-1 px-1.5 py-0.5 rounded-full bg-[#F58220] text-white text-[10px]">0</span>
+          </button>
+          <button onclick="setAdminTab('messages')" data-atab="messages" class="atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">
+            2. Contact Messages <span id="cnt-contact" class="ml-1 px-1.5 py-0.5 rounded-full bg-[#0054A6] text-white text-[10px]">0</span>
+          </button>
+          <button onclick="setAdminTab('products')" data-atab="products" class="atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">
+            3. Products & Solutions
+          </button>
+          <button onclick="setAdminTab('cases')" data-atab="cases" class="atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">
+            4. Case Studies Manager
+          </button>
+          <button onclick="setAdminTab('team')" data-atab="team" class="atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">
+            5. About Us Team & Photos
+          </button>
+          <button onclick="setAdminTab('chat')" data-atab="chat" class="atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">
+            6. Direct Member Messaging
+          </button>
+          <button onclick="setAdminTab('innovation')" data-atab="innovation" class="atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">
+            7. Innovation Hub & Site Updates
+          </button>
+          <button onclick="setAdminTab('careers')" data-atab="careers" class="atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700">
+            8. Careers & Role Applications <span id="cnt-apps" class="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px]">0</span>
+          </button>
+        </div>
+
+        <div id="admin-panel-container"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         12. LEGAL & UTILITY PAGES (PRIVACY, TERMS, CUSTOM 404)
+    ==================================================================== -->
+    <section id="view-privacy" class="page-view hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-soft space-y-5">
+          <span class="font-mono text-xs font-bold text-[#0054A6] uppercase">GOVERNANCE // PRIVACY POLICY</span>
+          <h1 class="text-3xl font-extrabold text-[#243242]">Privacy Policy</h1>
+          <p class="text-sm text-slate-600 leading-relaxed">SOLV-EX protects your personal information and collects only the details you voluntarily provide when contacting us, applying for a role, requesting to join SOLV-EX, or creating a member account.</p>
+          <p class="text-sm text-slate-600 leading-relaxed">We never sell or rent user data. For privacy inquiries, contact <strong>lucas.nawakan@mpesafoundationacademy.ac.ke</strong> or call <strong>0141212913</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-terms" class="page-view hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-soft space-y-5">
+          <span class="font-mono text-xs font-bold text-[#F58220] uppercase">GOVERNANCE // TERMS OF SERVICE</span>
+          <h1 class="text-3xl font-extrabold text-[#243242]">Terms of Service</h1>
+          <p class="text-sm text-slate-600 leading-relaxed">All content, software architectures, branding, and the SOLV-EX emblem ("THINK, BUILD AND SOLVE.") are the proprietary intellectual property of SOLV-EX.</p>
+          <p class="text-sm text-slate-600 leading-relaxed">Client engagements, product licenses, and custom builds are governed by formal written agreements executed with SOLV-EX.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-404" class="page-view hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <div class="bg-white rounded-3xl p-10 sm:p-16 border border-slate-200 shadow-soft">
+          <span class="px-3.5 py-1 rounded-full bg-orange-50 text-[#F58220] font-mono text-xs font-bold">CODE // 404_PAGE_NOT_FOUND</span>
+          <h1 class="mt-4 text-6xl font-black text-[#243242]">404</h1>
+          <h2 class="mt-2 text-2xl font-extrabold text-[#243242]">Page Not Found — Let’s Get You Back on Track.</h2>
+          <p class="mt-3 text-sm text-slate-600 max-w-md mx-auto">The requested route does not exist. Return to SOLV-EX Home or explore our Products & Solutions.</p>
+          <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <button onclick="navigateTo('home')" class="px-6 py-3 rounded-xl text-sm font-bold text-white bg-[#243242] hover:bg-[#0054A6]">Return Home</button>
+            <button onclick="navigateTo('services')" class="px-6 py-3 rounded-xl text-sm font-bold text-[#243242] bg-slate-100 hover:bg-slate-200">Products & Solutions</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       STANDARD NASA-INSPIRED DARK FOOTER (EXACT LOGO + EXACT SHORT ABOUT US)
+  ====================================================================== -->
+  <footer class="bg-[#0B0F17] text-slate-300 border-t border-slate-800/90 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-slate-800/80">
+
+        <!-- Left Column: Dark-Mode SOLV-EX Logo + Exact Short About Us + Official Contacts/Socials -->
+        <div class="lg:col-span-5 space-y-6">
+          <a href="#home" onclick="navigateTo('home'); return false;" class="inline-block focus:outline-none" aria-label="SOLV-EX Home">
+            <svg class="h-14 w-auto" viewBox="0 0 430 122" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="solvex-ftr-title">
+              <title id="solvex-ftr-title">SOLV-EX — Think, Build and Solve.</title>
+              <defs>
+                <linearGradient id="ftr-gear-grad" x1="68" y1="18" x2="152" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00AEEF"/>
+                  <stop offset="48%" stop-color="#0054A6"/>
+                  <stop offset="76%" stop-color="#E66C1C"/>
+                  <stop offset="100%" stop-color="#F58220"/>
+                </linearGradient>
+                <linearGradient id="ftr-bolt-grad" x1="72" y1="84" x2="158" y2="8" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="28%" stop-color="#F7941D"/>
+                  <stop offset="100%" stop-color="#FBB040"/>
+                </linearGradient>
+                <linearGradient id="ftr-v-grad" x1="205" y1="20" x2="274" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0054A6"/>
+                  <stop offset="55%" stop-color="#0088E8"/>
+                  <stop offset="100%" stop-color="#00AEEF"/>
+                </linearGradient>
+                <linearGradient id="ftr-x-grad" x1="335" y1="20" x2="412" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F15A24"/>
+                  <stop offset="100%" stop-color="#F7941D"/>
+                </linearGradient>
+                <linearGradient id="ftr-swoosh-grad" x1="274" y1="89" x2="412" y2="89" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0054A6"/>
+                  <stop offset="52%" stop-color="#00AEEF"/>
+                  <stop offset="68%" stop-color="#F58220"/>
+                  <stop offset="100%" stop-color="#FBB040"/>
+                </linearGradient>
+              </defs>
+
+              <path d="M58.5 31.2C54.2 27.6 48.2 25.8 41.5 25.8C34.2 25.8 30.1 28.4 30.1 32.5C30.1 36.8 35.1 38.6 44.2 40.7C57.6 43.8 66.2 48.6 66.2 60.8C66.2 74.2 55.1 82.4 38.8 82.4C27.2 82.4 17.5 78.8 11.2 73.1L18.4 62.6C23.8 67.2 31.1 70.1 38.9 70.1C46.8 70.1 51.3 67.1 51.3 62.3C51.3 57.8 46.7 55.7 37.3 53.5C24.2 50.4 15.2 45.8 15.2 33.7C15.2 20.8 26.1 13.5 41.6 13.5C51.4 13.5 59.8 16.2 65.8 20.9L58.5 31.2Z" fill="#FFFFFF"/>
+              <g>
+                <path d="M114.2 14.2L117.6 21.1C120.4 21.6 123.1 22.5 125.6 23.7L131.8 19.2L139.2 25.4L134.8 31.6L124.2 42.2C121.6 36.4 115.8 32.4 109.0 32.4C99.8 32.4 92.4 39.8 92.4 49.0C92.4 53.1 93.9 56.9 96.4 59.8L86.4 69.8C84.2 67.6 82.3 65.1 80.8 62.3L73.5 64.5L69.8 55.5L76.6 51.9C76.2 49.1 76.2 46.2 76.7 43.4L70.0 39.6L74.0 30.7L81.3 33.1C83.1 30.6 85.2 28.4 87.6 26.6L85.4 19.2L94.3 15.5L98.0 22.2C100.8 21.6 103.7 21.4 106.6 21.6L110.2 14.2H114.2Z" fill="url(#ftr-gear-grad)"/>
+                <path d="M144.6 34.4L149.2 42.9L142.4 46.6C142.8 49.4 142.7 52.3 142.2 55.1L148.9 59.0L144.8 67.9L137.5 65.4C135.7 67.9 133.5 70.0 131.1 71.8L133.2 79.2L124.3 82.9L120.6 76.2C117.8 76.8 114.9 77.0 112.0 76.7L108.3 83.6L98.8 82.3L99.9 74.7C97.8 73.9 95.8 72.9 93.9 71.7L103.6 62.0C105.3 62.8 107.1 63.2 109.0 63.2C118.2 63.2 125.6 55.8 125.6 46.6C125.6 44.6 125.2 42.7 124.6 40.9L138.6 26.9L144.6 34.4Z" fill="url(#ftr-gear-grad)"/>
+                <path d="M74.5 85.5L106.8 47.2H97.5L135.8 15.2L131.0 11.2L155.5 5.5L147.8 29.5L143.0 25.4L112.2 53.5H121.6L74.5 85.5Z" fill="url(#ftr-bolt-grad)"/>
+              </g>
+              <path d="M162.5 15.2H177.8V68.6H209.2V81.2H162.5V15.2Z" fill="#FFFFFF"/>
+              <path d="M204.5 15.2H221.4L237.8 61.5L254.2 15.2H250.2L271.5 4.5L269.2 28.4L264.6 24.8L244.8 81.2H230.2L204.5 15.2Z" fill="url(#ftr-v-grad)"/>
+              <g>
+                <path d="M281.5 15.2H333.5V27.6H296.6V39.2H281.5V15.2Z" fill="#F58220"/>
+                <rect x="273.5" y="42.4" width="54.5" height="12.2" fill="#FFFFFF"/>
+                <path d="M281.5 57.8H296.6V68.8H334.2V81.2H281.5V57.8Z" fill="#F58220"/>
+              </g>
+              <path d="M342.2 15.2H360.4L376.8 39.2L393.4 15.2H411.2L386.2 47.6L412.8 81.2H394.4L376.6 56.4L358.8 81.2H340.8L367.2 47.6L342.2 15.2Z" fill="url(#ftr-x-grad)"/>
+              <path d="M276 89.5C318 88.2 365 85.8 412.5 85.2L408.2 89.8C364 89.8 318 90.2 276 89.5Z" fill="url(#ftr-swoosh-grad)"/>
+              <text x="215" y="110" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="16.2" letter-spacing="2.3">THINK, BUILD AND SOLVE.</text>
+            </svg>
+          </a>
+
+          <!-- EXACT APPROVED SHORT ABOUT US BLURB -->
+          <p class="text-sm text-slate-300 leading-relaxed max-w-md">
+            SOLV-EX solves complex real-world problems with simple, innovative, and reliable solutions—delivering high-quality value, sustainable growth, and lasting impact.
+          </p>
+
+          <!-- Official Contacts & Social Links -->
+          <div class="space-y-1.5 text-xs text-slate-400">
+            <div>Email: <a href="mailto:lucas.nawakan@mpesafoundationacademy.ac.ke" class="text-slate-200 hover:text-[#00AEEF] underline">lucas.nawakan@mpesafoundationacademy.ac.ke</a></div>
+            <div>Phone: <a href="tel:0141212913" class="text-slate-200 hover:text-[#F58220] font-mono">0141212913</a></div>
+            <div class="pt-2 flex flex-wrap items-center gap-2.5">
+              <a href="https://www.youtube.com/@SOLV-EX" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-500 text-slate-300 hover:text-white">YouTube: SOLV-EX</a>
+              <a href="https://www.instagram.com/SOLV-EX" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-pink-500 text-slate-300 hover:text-white">Instagram: SOLV-EX</a>
+              <a href="https://twitter.com/SOLV-EX" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-500 text-slate-300 hover:text-white">Twitter/X: SOLV-EX</a>
+              <a href="https://www.facebook.com/SOLV-EX" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-blue-500 text-slate-300 hover:text-white">Facebook: SOLV-EX</a>
+            </div>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center gap-6">
+            <button onclick="navigateTo('about')" class="inline-flex items-center gap-2.5 text-sm font-bold text-white hover:text-[#FBB040] transition-colors group">
+              <span>About SOLV-EX</span>
+              <span class="w-5 h-5 rounded-full bg-[#F58220] text-white flex items-center justify-center text-xs group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+            </button>
+            <button onclick="navigateTo('join')" class="inline-flex items-center gap-2.5 text-sm font-bold text-white hover:text-[#00AEEF] transition-colors group">
+              <span>Join Us</span>
+              <span class="w-5 h-5 rounded-full bg-[#F58220] text-white flex items-center justify-center text-xs group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 4 NASA-Style Link Columns -->
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Core</h3>
+            <ul class="space-y-3 text-sm">
+              <li><button onclick="navigateTo('home')" class="text-slate-400 hover:text-white">Home</button></li>
+              <li><button onclick="navigateTo('about')" class="text-slate-400 hover:text-white">About</button></li>
+              <li><button onclick="navigateTo('services')" class="text-slate-400 hover:text-white">Products & Solutions</button></li>
+              <li><button onclick="navigateTo('cases')" class="text-slate-400 hover:text-white">Case Studies</button></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Innovation</h3>
+            <ul class="space-y-3 text-sm">
+              <li><button onclick="navigateTo('insights')" class="text-slate-400 hover:text-white">Innovation Hub</button></li>
+              <li><button onclick="navigateTo('careers')" class="text-slate-400 hover:text-white">Careers</button></li>
+              <li><button onclick="navigateTo('docs')" class="text-slate-400 hover:text-white">Docs & FAQ</button></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Ecosystem</h3>
+            <ul class="space-y-3 text-sm">
+              <li><button onclick="navigateTo('join')" class="text-slate-400 hover:text-white">Join Us</button></li>
+              <li><button onclick="navigateTo('contact')" class="text-slate-400 hover:text-white">Contact</button></li>
+              <li><button onclick="openAuthModal('login')" class="text-slate-400 hover:text-white">Member / Admin Portal</button></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Governance</h3>
+            <ul class="space-y-3 text-sm">
+              <li><button onclick="navigateTo('privacy')" class="text-slate-400 hover:text-white">Privacy Policy</button></li>
+              <li><button onclick="navigateTo('terms')" class="text-slate-400 hover:text-white">Terms of Service</button></li>
+              <li><button onclick="navigateTo('404')" class="text-slate-400 hover:text-white">404 Utility</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Metadata Strip -->
+      <div class="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span class="font-semibold text-slate-300">&copy; 2026 SOLV-EX. All rights reserved.</span>
+          <span class="font-mono text-[11px] text-slate-500">SLOGAN: THINK, BUILD AND SOLVE.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 font-mono text-[11px]">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            ALL SYSTEMS NOMINAL
+          </span>
+          <span class="text-slate-600">|</span>
+          <span class="text-slate-400">SOLV-EX CORE v3.4</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       GLOBAL MODAL (AUTH, ROLE-SPECIFIC FORMAL APPLICATION, ARTICLE READER)
+  ====================================================================== -->
+  <div id="global-modal-backdrop" onclick="closeGlobalModal()" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative my-8 max-h-[90vh] overflow-y-auto">
+      <button onclick="closeGlobalModal()" class="sticky top-0 float-right w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold z-10" aria-label="Close modal">&times;</button>
+      <div id="global-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       COMPLETE APPLICATION LOGIC, SAFE STORAGE & ADMIN COMMAND CENTER
+  ====================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. SAFE STORAGE WRAPPER (LOCALSTORAGE WITH AUTOMATIC IN-MEMORY FALLBACK)
+    // -----------------------------------------------------------------------
+    const SafeStorage = (function() {
+      let memoryStore = {};
+      let hasLocal = false;
+      try {
+        const testKey = '__solvex_storage_test__';
+        window.localStorage.setItem(testKey, '1');
+        window.localStorage.removeItem(testKey);
+        hasLocal = true;
+      } catch (e) {
+        hasLocal = false;
+      }
+      return {
+        getItem(key) {
+          if (hasLocal) {
+            try { return window.localStorage.getItem(key); } catch (e) {}
+          }
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        },
+        setItem(key, val) {
+          memoryStore[key] = val;
+          if (hasLocal) {
+            try { window.localStorage.setItem(key, val); } catch (e) {}
+          }
+        },
+        removeItem(key) {
+          delete memoryStore[key];
+          if (hasLocal) {
+            try { window.localStorage.removeItem(key); } catch (e) {}
+          }
+        }
+      };
+    })();
+
+    const STATE_KEY = 'solvex_enterprise_app_v3';
+    const ADMIN_EMAIL = 'lucas.nawakan@mpesafoundationacademy.ac.ke';
+    const ADMIN_PASS = 'SolvexAdmin2026!';
+
+    // -----------------------------------------------------------------------
+    // 2. INITIAL APPLICATION STATE (NO FAKE FILLER; ONLY LUCAS NAWAKAN AS CEO)
+    // -----------------------------------------------------------------------
+    const INITIAL_STATE = {
+      announcement: 'SOLV-EX Core v3.4 is active — Engineered for simple, reliable real-world execution.',
+      changelog: [
+        {
+          id: 'chg-1',
+          version: 'v3.4.0',
+          date: 'November 2026',
+          title: 'SOLV-EX Core Architecture & Deterministic Guardrails',
+          notes: 'Introduced unified workflow orchestration, real-time telemetry, and enterprise-grade reliability controls.'
+        }
+      ],
+      roles: [
+        {
+          id: 'role-ceo',
+          pillar: 'Executive Leadership',
+          subtitle: 'Governance & Vision',
+          title: 'Chief Executive Officer (CEO)',
+          memberName: 'Lucas Nawakan',
+          memberPhoto: '',
+          memberBio: 'Chief Executive Officer of SOLV-EX, leading strategic vision, innovation architecture, and first-principles problem-solving across all client and product initiatives.',
+          description: 'Leads overall company vision, strategic partnerships, and high-level client relationships.',
+          keyFocus: ['Corporate Vision & Growth', 'Strategic Alliances', 'Executive Sponsorship'],
+          isOpen: false,
+          questions: [
+            'Describe a strategic initiative you led from initial vision to measurable real-world impact.',
+            'How do you balance rapid innovation with dependable operational execution?'
+          ]
+        },
+        {
+          id: 'role-coo',
+          pillar: 'Executive Leadership',
+          subtitle: 'Operations & Delivery',
+          title: 'Chief Operating Officer (COO)',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Oversees day-to-day operations, delivery standards, and internal efficiency.',
+          keyFocus: ['Operational Excellence', 'Resource Allocation', 'Quality Governance'],
+          isOpen: true,
+          questions: [
+            'Detail an operational bottleneck you resolved across multiple teams and the resulting efficiency gain.',
+            'How would you structure delivery governance for concurrent SOLV-EX client deployments?'
+          ]
+        },
+        {
+          id: 'role-cto',
+          pillar: 'Executive Leadership',
+          subtitle: 'Architecture & R&D',
+          title: 'Chief Technology Officer (CTO)',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Directs technical architecture, R&D, and engineering standards across all projects.',
+          keyFocus: ['System Architecture', 'R&D Direction', 'Security & Engineering Standards'],
+          isOpen: true,
+          questions: [
+            'Describe a high-availability, fault-tolerant system architecture you designed from first principles.',
+            'How do you enforce simplicity and zero-bloat engineering across technical teams?'
+          ]
+        },
+        {
+          id: 'role-strategist',
+          pillar: 'Think Pillar',
+          subtitle: 'Strategy, Research & Discovery',
+          title: 'Principal Solutions Strategist',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Analyzes complex operational bottlenecks and translates them into clear, actionable roadmaps.',
+          keyFocus: ['Root-Cause Diagnostics', 'Transformation Roadmaps', 'Executive Advisory'],
+          isOpen: true,
+          questions: [
+            'Walk through your step-by-step approach to diagnosing an unfamiliar organizational bottleneck.',
+            'Share an example where simplifying a strategy delivered higher ROI than adding new tools.'
+          ]
+        },
+        {
+          id: 'role-analyst',
+          pillar: 'Think Pillar',
+          subtitle: 'Strategy, Research & Discovery',
+          title: 'Technical Business Analyst',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Maps workflows, gathers system requirements, and measures financial or operational impact.',
+          keyFocus: ['Workflow Mapping', 'Requirements Engineering', 'ROI & Impact Modeling'],
+          isOpen: true,
+          questions: [
+            'How do you translate ambiguous business goals into unambiguous technical specifications?',
+            'Describe an impact or ROI model you built to validate a proposed solution.'
+          ]
+        },
+        {
+          id: 'role-rd',
+          pillar: 'Think Pillar',
+          subtitle: 'Strategy, Research & Discovery',
+          title: 'R&D / Innovation Specialist',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Prototypes emerging technologies, automation frameworks, and new problem-solving methodologies.',
+          keyFocus: ['Rapid Prototyping', 'Automation Frameworks', 'Applied Research'],
+          isOpen: true,
+          questions: [
+            'Describe a working prototype you built rapidly to prove feasibility for a complex problem.',
+            'Which automation or applied AI capability offers the highest practical reliability today?'
+          ]
+        },
+        {
+          id: 'role-architect',
+          pillar: 'Build Pillar',
+          subtitle: 'Engineering, Product & Design',
+          title: 'Solutions Architect',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Designs end-to-end technical blueprints, cloud infrastructure, and system integrations.',
+          keyFocus: ['Cloud & Infrastructure', 'API & System Integration', 'Scalable Blueprints'],
+          isOpen: true,
+          questions: [
+            'How do you architect bidirectional API and data integrations without risking production downtime?',
+            'Explain your approach to balancing cloud cost efficiency with 99.98% uptime targets.'
+          ]
+        },
+        {
+          id: 'role-engineer',
+          pillar: 'Build Pillar',
+          subtitle: 'Engineering, Product & Design',
+          title: 'Lead Systems / Software Engineer',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Develops core platforms, custom software, and reliable automation pipelines.',
+          keyFocus: ['Core Platform Engineering', 'Custom Software Builds', 'Automated Pipelines'],
+          isOpen: true,
+          questions: [
+            'Describe the most complex production software platform you built and how you ensured maintainability.',
+            'What automated testing and CI/CD guardrails do you consider mandatory before release?'
+          ]
+        },
+        {
+          id: 'role-designer',
+          pillar: 'Build Pillar',
+          subtitle: 'Engineering, Product & Design',
+          title: 'Product & UX Designer',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Focuses on simplicity and usability so complex systems feel intuitive to end-users.',
+          keyFocus: ['Interface Simplicity', 'User Journey Design', 'Design Systems'],
+          isOpen: true,
+          questions: [
+            'Explain how you simplified a multi-step technical workflow into an intuitive user interface.',
+            'How do you validate that end-users can adopt a new product without heavy training?'
+          ]
+        },
+        {
+          id: 'role-delivery',
+          pillar: 'Solve Pillar',
+          subtitle: 'Deployment, Reliability & Impact',
+          title: 'Delivery & Implementation Manager',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Leads project execution, timelines, and smooth deployment into client environments.',
+          keyFocus: ['End-to-End Execution', 'Production Rollouts', 'Schedule & Scope Control'],
+          isOpen: true,
+          questions: [
+            'How do you keep multi-stakeholder technical rollouts on schedule while protecting quality?',
+            'Describe how you resolved an urgent deployment blocker right before a production launch.'
+          ]
+        },
+        {
+          id: 'role-reliability',
+          pillar: 'Solve Pillar',
+          subtitle: 'Deployment, Reliability & Impact',
+          title: 'Quality & Reliability Engineer',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Audits systems for security, uptime, and long-term durability before launch.',
+          keyFocus: ['Security & Compliance Audits', 'High-Availability Testing', 'System Durability'],
+          isOpen: true,
+          questions: [
+            'Outline your pre-launch security, stress-testing, and failover verification checklist.',
+            'Share a critical production edge case or vulnerability you caught prior to release.'
+          ]
+        },
+        {
+          id: 'role-success',
+          pillar: 'Solve Pillar',
+          subtitle: 'Deployment, Reliability & Impact',
+          title: 'Client Success & Growth Lead',
+          memberName: '',
+          memberPhoto: '',
+          memberBio: '',
+          description: 'Tracks post-launch performance, ensures sustained value, and manages ongoing client accounts.',
+          keyFocus: ['Post-Launch Telemetry', 'Sustained Value Realization', 'Long-Term Partnerships'],
+          isOpen: true,
+          questions: [
+            'How do you measure and present post-launch value realization to executive clients?',
+            'Describe how you nurtured a single-project client into a long-term strategic partnership.'
+          ]
+        }
+      ],
+      products: [
+        {
+          id: 'prd-1',
+          category: 'Consumer & Business Tools',
+          badge: 'FLAGSHIP WORKSPACE',
+          title: 'SOLV-EX Workspace & Operations Suite',
+          tagline: 'All-in-one digital command hub for daily productivity, team alignment, and workflow clarity.',
+          audience: 'Individuals, Startups & Growing Businesses',
+          specs: 'Cloud-Synced • Web & Mobile Ready • Role-Based Access',
+          pricing: 'Flexible Starter & Team Plans',
+          benefits: [
+            'Unified task, project & operational tracking in one clean view',
+            'Zero-clutter interface engineered for immediate adoption',
+            'Real-time progress reporting & automated milestone reminders'
+          ]
+        },
+        {
+          id: 'prd-2',
+          category: 'AI & Automation',
+          badge: 'SMART AUTOMATION',
+          title: 'SOLV-EX SmartFlow Automation Engine',
+          tagline: 'Eliminate repetitive manual paperwork, approvals, and data entry with auditable automation.',
+          audience: 'Businesses, Finance & Operations Teams',
+          specs: 'Deterministic Rules • Webhook & API Ready • Full Audit Trail',
+          pricing: 'Custom Workflow Licensing',
+          benefits: [
+            'Automated document intake, verification & instant routing',
+            'Human-in-the-loop approval controls with complete logs',
+            'Cuts manual administrative processing time by up to 80%'
+          ]
+        },
+        {
+          id: 'prd-3',
+          category: 'Enterprise Systems',
+          badge: 'BESPOKE ENGINEERING',
+          title: 'SOLV-EX Custom Platform Architecture',
+          tagline: 'End-to-end web, mobile, and enterprise software systems engineered from first principles.',
+          audience: 'Enterprises, Institutions & Digital Ventures',
+          specs: '99.98% Uptime SLA • Full IP Ownership • End-to-End Security',
+          pricing: 'Tailored Project Quote',
+          benefits: [
+            'Custom architecture tailored to your exact operational model',
+            'Seamless integration with payment gateways, ERPs & APIs',
+            'Complete documentation, deployment & team training included'
+          ]
+        }
+      ],
+      caseStudies: [
+        {
+          id: 'cs-1',
+          sector: 'Enterprise Systems',
+          metric: '-62% Dispatch Latency',
+          title: 'Multi-Region Supply Chain & Inventory Unification',
+          problem: 'Disconnected regional spreadsheets and siloed tools created 48-hour inventory visibility gaps across distribution hubs.',
+          approach: 'SOLV-EX designed a unified real-time operational control plane with automated exception routing and live stock telemetry.',
+          outcome: 'Reduced dispatch latency by 62% and achieved 99.6% fulfillment accuracy within 90 days.'
+        },
+        {
+          id: 'cs-2',
+          sector: 'AI & Automation',
+          metric: '4.8x Faster Onboarding',
+          title: 'Deterministic Document & Compliance Verification Pipeline',
+          problem: 'Manual application reviews and compliance checks required multi-day turnaround times and repetitive data verification.',
+          approach: 'Engineered an auditable verification pipeline combining structured rule validation with priority review queues.',
+          outcome: 'Accelerated verification turnaround from days to minutes with 99.94% audit accuracy.'
+        }
+      ],
+      insights: [
+        {
+          id: 'ins-1',
+          category: 'Product Updates',
+          date: 'November 2026',
+          title: 'SOLV-EX Core v3.4 Release: Deterministic Workflow Guardrails',
+          excerpt: 'Introducing built-in validation schemas, immutable audit logs, and faster execution across all SOLV-EX solutions.',
+          body: 'SOLV-EX Core v3.4 brings deterministic verification guardrails to every automation pipeline—ensuring organizations gain speed without sacrificing reliability or oversight.'
+        },
+        {
+          id: 'ins-2',
+          category: 'Research',
+          date: 'November 2026',
+          title: 'First-Principles Problem Solving: Eliminating Operational Friction',
+          excerpt: 'How SOLV-EX’s Think, Build, and Solve framework strips away unnecessary layers to build resilient systems.',
+          body: 'True engineering sophistication is measured by clarity. At SOLV-EX, we diagnose root causes before writing code, ensuring every component delivers measurable value.'
+        }
+      ],
+      users: [
+        {
+          id: 'usr-admin-lucas',
+          name: 'Lucas Nawakan',
+          email: ADMIN_EMAIL,
+          password: ADMIN_PASS,
+          role: 'admin',
+          title: 'Chief Executive Officer (CEO)',
+          focusArea: 'Executive Leadership',
+          photo: '',
+          joinedAt: '2026-01-01'
+        }
+      ],
+      joinRequests: [],
+      contactMessages: [],
+      memberMessages: [],
+      jobApplications: []
+    };
+
+    function loadAppState() {
+      try {
+        const raw = SafeStorage.getItem(STATE_KEY);
+        if (!raw) {
+          SafeStorage.setItem(STATE_KEY, JSON.stringify(INITIAL_STATE));
+          return JSON.parse(JSON.stringify(INITIAL_STATE));
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.users)) parsed.users = [];
+        const adminIdx = parsed.users.findIndex(u => u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+        if (adminIdx === -1) {
+          parsed.users.unshift(INITIAL_STATE.users[0]);
+        } else {
+          parsed.users[adminIdx].role = 'admin';
+          parsed.users[adminIdx].password = ADMIN_PASS;
+          parsed.users[adminIdx].name = 'Lucas Nawakan';
+        }
+        return { ...INITIAL_STATE, ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(INITIAL_STATE));
+      }
+    }
+
+    let state = loadAppState();
+    let currentUser = null;
+    try {
+      const savedSessionId = SafeStorage.getItem('solvex_session_user_id');
+      if (savedSessionId) {
+        currentUser = state.users.find(u => u.id === savedSessionId) || null;
+      }
+    } catch (e) { currentUser = null; }
+
+    function persistState() {
+      SafeStorage.setItem(STATE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold ${type === 'error' ? 'bg-red-600 text-white border-red-700' : 'bg-[#243242] text-white border-slate-700'}`;
+      el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="font-bold opacity-80 hover:opacity-100">&times;</button>`;
+      box.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 4000);
+    }
+
+    function resizeImageFile(file, callback) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const max = 300;
+          let w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+          else if (h >= w && h > max) { w = Math.round(w * max / h); h = max; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. NAVIGATION & TOP-RIGHT PORTAL CONTROLS
+    // -----------------------------------------------------------------------
+    const VIEWS = ['home', 'about', 'services', 'cases', 'insights', 'careers', 'docs', 'join', 'contact', 'portal', 'admin', 'privacy', 'terms', '404'];
+    let activeProductCat = 'ALL';
+    let activeAdminTab = 'join';
+    let activeChatMemberId = null;
+
+    function navigateTo(view) {
+      const target = VIEWS.includes(view) ? view : '404';
+      if (target === 'admin' && (!currentUser || currentUser.role !== 'admin')) {
+        openAuthModal('login');
+        showToast('Please sign in with the SOLV-EX Admin account.', 'error');
+        return;
+      }
+      if (target === 'portal' && !currentUser) {
+        openAuthModal('login');
+        return;
+      }
+
+      document.querySelectorAll('.page-view').forEach(s => s.classList.add('hidden'));
+      const el = document.getElementById(`view-${target}`);
+      if (el) el.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(b => {
+        b.classList.remove('text-[#0054A6]', 'bg-sky-50');
+        b.classList.add('text-slate-700');
+      });
+      const activeBtn = document.querySelector(`.nav-link[data-nav="${target}"]`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-700');
+        activeBtn.classList.add('text-[#0054A6]', 'bg-sky-50');
+      }
+
+      if (target === 'portal') renderMemberPortal();
+      if (target === 'admin') renderAdminCenter();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(force) {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const openIco = document.getElementById('mobile-icon-open');
+      const closeIco = document.getElementById('mobile-icon-close');
+      const show = typeof force === 'boolean' ? force : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !show);
+      openIco.classList.toggle('hidden', show);
+      closeIco.classList.toggle('hidden', !show);
+    }
+
+    function renderHeaderControls() {
+      const desktop = document.getElementById('header-auth-controls');
+      const mobileBtn = document.getElementById('mobile-portal-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer-auth');
+
+      if (!currentUser) {
+        desktop.innerHTML = `
+          <button onclick="openAuthModal('login')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#243242] to-[#0054A6] hover:opacity-95 shadow-sm transition-all">
+            Member / Admin Portal
+          </button>
+        `;
+        mobileBtn.textContent = 'Portal';
+        mobileBtn.onclick = () => openAuthModal('login');
+        mobileDrawer.innerHTML = `
+          <button onclick="openAuthModal('login'); toggleMobileMenu(false)" class="w-full py-3 px-4 rounded-xl text-center text-sm font-bold text-white bg-gradient-to-r from-[#243242] to-[#0054A6]">Member / Admin Portal</button>
+        `;
+      } else if (currentUser.role === 'admin') {
+        const pendingCount = state.joinRequests.filter(r => r.status === 'Pending').length + state.contactMessages.filter(m => !m.resolved).length;
+        desktop.innerHTML = `
+          <button onclick="navigateTo('admin')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#F58220] to-[#FBB040] shadow-sm">
+            <span>Admin Center</span>
+            ${pendingCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#243242] text-white text-[10px]">${pendingCount}</span>` : ''}
+          </button>
+          <button onclick="logoutSession()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Sign Out</button>
+        `;
+        mobileBtn.textContent = 'Admin';
+        mobileBtn.onclick = () => navigateTo('admin');
+        mobileDrawer.innerHTML = `
+          <button onclick="navigateTo('admin'); toggleMobileMenu(false)" class="w-full py-3 px-4 rounded-xl text-center text-sm font-bold text-white bg-[#F58220]">Open Admin Center</button>
+          <button onclick="logoutSession(); toggleMobileMenu(false)" class="w-full py-3 px-4 rounded-xl text-center text-sm font-bold text-slate-700 bg-slate-100">Sign Out</button>
+        `;
+      } else {
+        const unread = state.memberMessages.filter(m => m.memberId === currentUser.id && m.sender === 'admin' && !m.readByMember).length;
+        desktop.innerHTML = `
+          <button onclick="navigateTo('portal')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#0054A6] hover:bg-[#243242]">
+            <span>Member Portal</span>
+            ${unread > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#F58220] text-white text-[10px]">${unread}</span>` : ''}
+          </button>
+          <button onclick="logoutSession()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Sign Out</button>
+        `;
+        mobileBtn.textContent = 'Portal';
+        mobileBtn.onclick = () => navigateTo('portal');
+        mobileDrawer.innerHTML = `
+          <button onclick="navigateTo('portal'); toggleMobileMenu(false)" class="w-full py-3 px-4 rounded-xl text-center text-sm font-bold text-white bg-[#0054A6]">Member Portal</button>
+          <button onclick="logoutSession(); toggleMobileMenu(false)" class="w-full py-3 px-4 rounded-xl text-center text-sm font-bold text-slate-700 bg-slate-100">Sign Out</button>
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. AUTH MODAL (MEMBER SIGN UP / LOG IN + ADMIN LOGIN)
+    // -----------------------------------------------------------------------
+    function openAuthModal(tab = 'login') {
+      const isSignup = tab === 'signup';
+      openGlobalModal(`
+        <div class="space-y-5">
+          <div>
+            <span class="font-mono text-xs font-bold text-[#0054A6] uppercase">SOLV-EX PORTAL ACCESS</span>
+            <h2 class="text-2xl font-extrabold text-[#243242] mt-1">${isSignup ? 'Create SOLV-EX Member Account' : 'Sign In to SOLV-EX'}</h2>
+            <p class="text-xs text-slate-500 mt-1">${isSignup ? 'Register as a SOLV-EX member to track your applications and message leadership.' : 'Sign in to your SOLV-EX Member Dashboard or CEO Admin Command Center.'}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100">
+            <button type="button" onclick="openAuthModal('login')" class="py-2 rounded-lg text-xs font-bold ${!isSignup ? 'bg-white text-[#243242] shadow-sm' : 'text-slate-600'}">Log In</button>
+            <button type="button" onclick="openAuthModal('signup')" class="py-2 rounded-lg text-xs font-bold ${isSignup ? 'bg-white text-[#243242] shadow-sm' : 'text-slate-600'}">Member Sign Up</button>
+          </div>
+
+          <form onsubmit="${isSignup ? 'submitSignup(event)' : 'submitLogin(event)'}" class="space-y-4">
+            ${isSignup ? `
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name *</label>
+                <input required id="auth-name" type="text" placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Focus Area *</label>
+                <select id="auth-focus" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                  <option value="Think Pillar (Strategy & Research)">Think Pillar (Strategy & Research)</option>
+                  <option value="Build Pillar (Engineering & Design)">Build Pillar (Engineering & Design)</option>
+                  <option value="Solve Pillar (Delivery & Impact)">Solve Pillar (Delivery & Impact)</option>
+                  <option value="Product User / Client">Product User / Client</option>
+                </select>
+              </div>
+            ` : ''}
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Address *</label>
+              <input required id="auth-email" type="email" placeholder="you@domain.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Password *</label>
+              <input required id="auth-pass" type="password" placeholder="Enter password" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+            </div>
+            <div id="auth-err" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 p-3 rounded-xl"></div>
+            <button type="submit" class="w-full py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#243242] to-[#0054A6] hover:opacity-95">
+              ${isSignup ? 'Create Member Account' : 'Sign In'}
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const pass = document.getElementById('auth-pass').value;
+      const err = document.getElementById('auth-err');
+      const user = state.users.find(u => u.email.toLowerCase() === email && u.password === pass);
+      if (!user) {
+        err.textContent = 'Invalid email or password. Please verify your credentials.';
+        err.classList.remove('hidden');
+        return;
+      }
+      currentUser = user;
+      SafeStorage.setItem('solvex_session_user_id', user.id);
+      closeGlobalModal();
+      renderHeaderControls();
+      showToast(`Signed in as ${user.name}`);
+      navigateTo(user.role === 'admin' ? 'admin' : 'portal');
+    }
+
+    function submitSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim();
+      const focusArea = document.getElementById('auth-focus').value;
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-pass').value;
+      const err = document.getElementById('auth-err');
+
+      if (state.users.some(u => u.email.toLowerCase() === email)) {
+        err.textContent = 'An account with this email already exists.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const newUser = {
+        id: 'usr-' + Date.now(),
+        name,
+        email,
+        password,
+        role: 'member',
+        title: 'SOLV-EX Member',
+        focusArea,
+        photo: '',
+        joinedAt: new Date().toISOString().split('T')[0]
+      };
+      state.users.push(newUser);
+      persistState();
+      currentUser = newUser;
+      SafeStorage.setItem('solvex_session_user_id', newUser.id);
+      closeGlobalModal();
+      renderHeaderControls();
+      showToast(`Welcome to SOLV-EX, ${name}!`);
+      navigateTo('portal');
+    }
+
+    function logoutSession() {
+      currentUser = null;
+      SafeStorage.removeItem('solvex_session_user_id');
+      renderHeaderControls();
+      showToast('Signed out.');
+      navigateTo('home');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. HERO STAGE & PRODUCTS / SOLUTIONS ADVERTISEMENT RENDERERS
+    // -----------------------------------------------------------------------
+    const HERO_STAGES = {
+      think: {
+        tag: 'PILLAR 01 // STRATEGY & DISCOVERY',
+        title: 'First-Principles Problem Analysis',
+        desc: 'We diagnose complex operational bottlenecks at their root and define clear, high-ROI execution blueprints.',
+        statA: 'Root-Cause Clarity', valA: '100%',
+        statB: 'Waste Stripped', valB: 'Zero Bloat'
+      },
+      build: {
+        tag: 'PILLAR 02 // ENGINEERING & DESIGN',
+        title: 'Modular, High-Reliability Systems',
+        desc: 'We construct intuitive platforms, API integrations, and deterministic automation pipelines built to last.',
+        statA: 'Architecture', valA: 'Modular',
+        statB: 'Target Uptime', valB: '99.98%'
+      },
+      solve: {
+        tag: 'PILLAR 03 // DEPLOYMENT & IMPACT',
+        title: 'Production Rollout & Measurable Growth',
+        desc: 'We deploy seamlessly into live operations with quality audits, training, and continuous value tracking.',
+        statA: 'Delivery', valA: 'End-to-End',
+        statB: 'Impact', valB: 'Sustainable'
+      }
+    };
+
+    function setHeroStage(key) {
+      const d = HERO_STAGES[key];
+      if (!d) return;
+      document.querySelectorAll('.hero-stage-btn').forEach(b => {
+        b.className = b.id === `hero-btn-${key}`
+          ? 'hero-stage-btn py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#0054A6] text-white'
+          : 'hero-stage-btn py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white';
+      });
+      document.getElementById('hero-stage-panel').innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+          <div class="text-xs font-mono text-[#00AEEF] mb-1">${d.tag}</div>
+          <h3 class="text-lg font-bold text-white mb-1">${d.title}</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">${d.desc}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="text-[11px] font-mono text-slate-400">${d.statA}</div>
+            <div class="text-lg font-extrabold text-white mt-0.5">${d.valA}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="text-[11px] font-mono text-slate-400">${d.statB}</div>
+            <div class="text-lg font-extrabold text-[#FBB040] mt-0.5">${d.valB}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildProductCard(p) {
+      const borderTop = p.category === 'AI & Automation'
+        ? 'border-t-4 border-t-[#F58220]'
+        : p.category === 'Enterprise Systems'
+          ? 'border-t-4 border-t-[#0054A6]'
+          : 'border-t-4 border-t-[#00AEEF]';
+
+      return `
+        <div class="bg-white rounded-3xl p-7 border border-slate-200 ${borderTop} shadow-soft hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase bg-slate-100 text-[#243242]">${p.badge}</span>
+              <span class="text-xs font-bold text-[#0054A6]">${p.pricing}</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#243242] mb-2">${p.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">${p.tagline}</p>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 mb-4 space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">TARGET AUDIENCE</div>
+              <div class="text-xs font-bold text-slate-800">${p.audience}</div>
+              <div class="text-[11px] font-mono text-slate-500 pt-1">${p.specs}</div>
+            </div>
+
+            <ul class="space-y-2 text-xs font-medium text-slate-700 mb-6">
+              ${p.benefits.map(b => `
+                <li class="flex items-start gap-2">
+                  <span class="text-[#F58220] font-extrabold">&#10003;</span>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="inquireProduct('${p.title.replace(/'/g, "\\'")}')" class="w-full py-3.5 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#243242] to-[#0054A6] hover:from-[#F58220] hover:to-[#FBB040] transition-all">
+              Get Solution / Request Quote &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setProductCategory(cat) {
+      activeProductCat = cat;
+      document.querySelectorAll('.pcat-btn').forEach(b => {
+        b.className = b.getAttribute('data-pcat') === cat
+          ? 'pcat-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#243242] text-white'
+          : 'pcat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#00AEEF]';
+      });
+      renderProductsCatalog();
+    }
+
+    function renderProductsCatalog() {
+      const homeGrid = document.getElementById('home-products-grid');
+      if (homeGrid) homeGrid.innerHTML = state.products.slice(0, 3).map(buildProductCard).join('');
+
+      const fullGrid = document.getElementById('services-products-grid');
+      if (fullGrid) {
+        const q = (document.getElementById('product-search-input')?.value || '').toLowerCase();
+        const filtered = state.products.filter(p => {
+          const catOk = activeProductCat === 'ALL' || p.category === activeProductCat;
+          const qOk = p.title.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q) || p.audience.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        fullGrid.innerHTML = filtered.length
+          ? filtered.map(buildProductCard).join('')
+          : `<div class="col-span-full text-center py-12 text-sm text-slate-500 bg-white rounded-2xl border border-slate-200">No products matched your filter.</div>`;
+      }
+
+      const contactSel = document.getElementById('contact-interest');
+      if (contactSel) {
+        contactSel.innerHTML = state.products.map(p => `<option value="${p.title}">${p.title}</option>`).join('') +
+          `<option value="Custom Enterprise Solution">Custom Enterprise Solution</option><option value="General Inquiry & Support">General Inquiry & Support</option>`;
+      }
+    }
+
+    function inquireProduct(title) {
+      navigateTo('contact');
+      const sel = document.getElementById('contact-interest');
+      if (sel) sel.value = title;
+      const msg = document.getElementById('contact-message');
+      if (msg && !msg.value) {
+        msg.value = `Hello SOLV-EX, I would like to request "${title}". Please share pricing, deployment steps, and next actions.`;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. ABOUT PAGE: CEO SPOTLIGHT & 12-ROLE DIRECTORY
+    // -----------------------------------------------------------------------
+    function renderAvatar(name, photo, size = 'w-14 h-14') {
+      if (photo) {
+        return `<img src="${photo}" alt="${name}" class="${size} rounded-2xl object-cover border border-slate-200 shrink-0" />`;
+      }
+      if (!name) {
+        return `<div class="${size} rounded-2xl bg-slate-100 border border-dashed border-slate-300 text-slate-400 flex items-center justify-center font-mono text-[10px] font-bold shrink-0">OPEN</div>`;
+      }
+      const initials = name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+      return `<div class="${size} rounded-2xl bg-gradient-to-br from-[#243242] to-[#0054A6] text-white flex items-center justify-center font-extrabold text-base shrink-0">${initials}</div>`;
+    }
+
+    function renderAboutLeadershipAndRoles(pillar = 'ALL') {
+      const assigned = state.roles.filter(r => r.memberName && r.memberName.trim() !== '');
+      const leadBox = document.getElementById('about-leadership-cards');
+      if (leadBox) {
+        leadBox.innerHTML = assigned.map(m => `
+          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4 mb-4">
+                ${renderAvatar(m.memberName, m.memberPhoto, 'w-16 h-16')}
+                <div>
+                  <span class="px-2.5 py-0.5 rounded bg-orange-50 text-[#F58220] font-mono text-[10px] font-bold uppercase">${m.pillar}</span>
+                  <h3 class="text-xl font-extrabold text-[#243242] mt-1">${m.memberName}</h3>
+                  <div class="text-xs font-bold text-[#0054A6]">${m.title}</div>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">${m.memberBio || m.description}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>SOLV-EX Leadership</span>
+              <a href="mailto:lucas.nawakan@mpesafoundationacademy.ac.ke" class="font-bold text-[#0054A6] hover:underline">Contact &rarr;</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('.about-role-tab').forEach(b => {
+        b.className = b.getAttribute('data-pillar') === pillar
+          ? 'about-role-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-[#243242] text-white shadow-sm'
+          : 'about-role-tab px-4 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#0054A6]';
+      });
+
+      const list = pillar === 'ALL' ? state.roles : state.roles.filter(r => r.pillar === pillar);
+      const grid = document.getElementById('about-roles-grid');
+      if (!grid) return;
+
+      grid.innerHTML = list.map(r => {
+        const isFilled = r.memberName && r.memberName.trim() !== '';
+        const topBorder = r.pillar === 'Executive Leadership' ? 'border-t-4 border-t-[#243242]'
+          : r.pillar === 'Think Pillar' ? 'border-t-4 border-t-[#00AEEF]'
+          : r.pillar === 'Build Pillar' ? 'border-t-4 border-t-[#0054A6]'
+          : 'border-t-4 border-t-[#F58220]';
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 ${topBorder} p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-md bg-slate-100 text-[#243242]">${r.pillar}</span>
+                <span class="text-xs text-slate-400">${r.subtitle}</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-[#243242] mb-2">${r.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">${r.description}</p>
+              <ul class="space-y-1 border-t border-slate-100 pt-3">
+                ${r.keyFocus.map(k => `<li class="flex items-center text-xs text-slate-700 font-medium"><span class="w-1.5 h-1.5 rounded-full bg-[#00AEEF] mr-2"></span>${k}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                ${renderAvatar(r.memberName, r.memberPhoto, 'w-9 h-9')}
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Seat Status</div>
+                  <div class="text-xs font-extrabold ${isFilled ? 'text-[#243242]' : 'text-slate-400 italic'}">
+                    ${isFilled ? r.memberName : 'Unassigned — Open Seat'}
+                  </div>
+                </div>
+              </div>
+              ${!isFilled && r.isOpen ? `
+                <button onclick="openRoleApplicationModal('${r.id}')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-orange-50 text-[#F58220] hover:bg-[#F58220] hover:text-white transition-colors">
+                  Apply &rarr;
+                </button>
+              ` : isFilled ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold">ACTIVE</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterAboutRoles(pillar) {
+      renderAboutLeadershipAndRoles(pillar);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. CASE STUDIES, INNOVATION HUB & DOCS RENDERERS
+    // -----------------------------------------------------------------------
+    function renderCaseStudies() {
+      const grid = document.getElementById('cases-grid');
+      if (!grid) return;
+      grid.innerHTML = state.caseStudies.map(c => `
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#0054A6]">${c.sector}</span>
+              <span class="font-mono text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">${c.metric}</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-[#243242] mb-4">${c.title}</h3>
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50"><strong class="text-[#243242]">Problem:</strong> <span class="text-slate-600">${c.problem}</span></div>
+              <div class="p-3.5 rounded-xl bg-sky-50/60"><strong class="text-[#0054A6]">Think-Build-Solve Approach:</strong> <span class="text-slate-700">${c.approach}</span></div>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-slate-100 text-xs font-bold text-[#243242]">
+            Measurable Outcome: <span class="text-[#F58220]">${c.outcome}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderInnovationHub() {
+      const card = post => `
+        <article class="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-1 rounded-lg ${post.category === 'Product Updates' ? 'bg-orange-50 text-[#F58220]' : 'bg-sky-50 text-[#0054A6]'} font-bold">${post.category}</span>
+              <span class="text-slate-400 font-mono">${post.date}</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#243242] mb-2">${post.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">${post.excerpt}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="openInsightReader('${post.id}')" class="text-xs font-bold text-[#0054A6] hover:text-[#F58220]">Read Full Update &rarr;</button>
+          </div>
+        </article>
+      `;
+      const full = document.getElementById('insights-grid');
+      if (full) full.innerHTML = state.insights.map(card).join('');
+      const home = document.getElementById('home-insights-grid');
+      if (home) home.innerHTML = state.insights.slice(0, 3).map(card).join('');
+    }
+
+    function openInsightReader(id) {
+      const p = state.insights.find(x => x.id === id);
+      if (!p) return;
+      openGlobalModal(`
+        <div class="space-y-4">
+          <div class="flex items-center gap-3 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-[#0054A6] font-bold">${p.category}</span>
+            <span class="text-slate-400 font-mono">${p.date}</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-[#243242]">${p.title}</h2>
+          <p class="text-sm text-slate-600 leading-relaxed pt-3 border-t border-slate-100">${p.body}</p>
+        </div>
+      `);
+    }
+
+    function renderDocsAndFaq() {
+      const faqs = [
+        { q: 'How do I get started with a SOLV-EX product or custom solution?', a: 'Visit Products & Solutions, select the solution you need, and click "Get Solution / Request Quote" to send your requirements directly to SOLV-EX.' },
+        { q: 'What are SOLV-EX’s official contact channels?', a: 'Email lucas.nawakan@mpesafoundationacademy.ac.ke, call 0141212913, or connect with SOLV-EX on YouTube, Instagram, Twitter/X, and Facebook.' },
+        { q: 'How do I apply for an open position at SOLV-EX?', a: 'Go to the Careers page, select any announced open role, and complete its role-specific formal application form.' },
+        { q: 'How does the SOLV-EX Member Portal work?', a: 'Click "Member / Admin Portal" in the top-right corner to sign up as a member, update your profile photo, track your requests, and message CEO Lucas Nawakan directly.' }
+      ];
+      const faqEl = document.getElementById('docs-faq-list');
+      if (faqEl) {
+        faqEl.innerHTML = faqs.map((f, idx) => `
+          <details class="bg-white rounded-2xl border border-slate-200 p-5" ${idx === 0 ? 'open' : ''}>
+            <summary class="cursor-pointer font-bold text-[#243242] text-sm list-none flex justify-between items-center">
+              <span>${f.q}</span>
+              <span class="text-[#0054A6] font-mono">+</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">${f.a}</p>
+          </details>
+        `).join('');
+      }
+
+      const chgEl = document.getElementById('docs-changelog-list');
+      if (chgEl) {
+        chgEl.innerHTML = state.changelog.map(c => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-bold">${c.version}</span>
+              <span class="font-mono text-slate-400">${c.date}</span>
+            </div>
+            <h3 class="text-base font-extrabold text-[#243242] mb-1">${c.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${c.notes}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. CAREERS & UNIQUE ROLE-SPECIFIC FORMAL APPLICATION FORMS
+    // -----------------------------------------------------------------------
+    function renderCareersList() {
+      const openRoles = state.roles.filter(r => r.isOpen);
+      const box = document.getElementById('careers-jobs-list');
+      if (!box) return;
+      if (!openRoles.length) {
+        box.innerHTML = `<div class="bg-white rounded-2xl p-8 border border-slate-200 text-center text-sm text-slate-500">No open positions announced at this moment.</div>`;
+        return;
+      }
+
+      box.innerHTML = openRoles.map(r => `
+        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-[#0054A6] transition-all shadow-sm">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-sky-50 text-[#0054A6] font-mono text-[11px] font-bold uppercase">${r.pillar}</span>
+              <span class="text-xs text-slate-400">&bull; ${r.subtitle}</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold">OPEN ROLE</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#243242]">${r.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${r.description}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${r.keyFocus.map(k => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">${k}</span>`).join('')}
+            </div>
+          </div>
+          <div class="shrink-0">
+            <button onclick="openRoleApplicationModal('${r.id}')" class="w-full md:w-auto px-6 py-3.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#243242] to-[#0054A6] hover:from-[#F58220] hover:to-[#FBB040] shadow-sm transition-all">
+              Formal Application &rarr;
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openRoleApplicationModal(roleId) {
+      const role = state.roles.find(r => r.id === roleId);
+      if (!role) return;
+      const qList = (role.questions && role.questions.length) ? role.questions : [
+        `Describe your relevant experience for the ${role.title} position at SOLV-EX.`,
+        `How will you execute SOLV-EX's "Think, Build and Solve" methodology in this role?`
+      ];
+
+      openGlobalModal(`
+        <div class="space-y-5">
+          <div class="border-b border-slate-200 pb-4">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded bg-[#243242] text-white font-mono text-[10px] font-bold uppercase">FORMAL APPLICATION DOSSIER</span>
+              <span class="font-mono text-xs text-[#F58220] font-bold">${role.pillar}</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-[#243242]">${role.title}</h2>
+            <p class="text-xs text-slate-500 mt-1">All fields and role-specific competency prompts are evaluated directly by CEO Lucas Nawakan.</p>
+          </div>
+
+          <form onsubmit="submitFormalJobApp(event, '${role.id}')" class="space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="text-xs font-extrabold uppercase text-[#0054A6]">Part I — Formal Candidate Credentials</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name *</label>
+                  <input required id="fapp-name" type="text" value="${currentUser ? currentUser.name : ''}" placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Email Address *</label>
+                  <input required id="fapp-email" type="email" value="${currentUser ? currentUser.email : ''}" placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Phone Number *</label>
+                  <input required id="fapp-phone" type="tel" placeholder="e.g., 0712 345 678" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Years of Experience *</label>
+                  <select id="fapp-exp" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm">
+                    <option value="1–2 Years">1–2 Years</option>
+                    <option value="3–5 Years">3–5 Years</option>
+                    <option value="5–8 Years">5–8 Years</option>
+                    <option value="8+ Years">8+ Years</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">LinkedIn / Portfolio / GitHub URL *</label>
+                <input required id="fapp-portfolio" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-3">
+              <div class="text-xs font-extrabold uppercase text-[#243242]">Part II — ${role.title} Role-Specific Evaluation</div>
+              ${qList.map((qText, i) => `
+                <div>
+                  <label class="block text-xs font-bold text-slate-800 mb-1">${i + 1}. ${qText} *</label>
+                  <textarea required data-q="${qText.replace(/"/g, '&quot;')}" rows="3" placeholder="Enter your detailed response..." class="fapp-q-ans w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm"></textarea>
+                </div>
+              `).join('')}
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Formal Cover Statement *</label>
+              <textarea required id="fapp-cover" rows="3" placeholder="Explain why you are uniquely qualified for this role at SOLV-EX..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#243242] to-[#0054A6] hover:opacity-95 shadow-md">
+              Submit Formal Application
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitFormalJobApp(e, roleId) {
+      e.preventDefault();
+      const role = state.roles.find(r => r.id === roleId);
+      if (!role) return;
+      const responses = [];
+      document.querySelectorAll('.fapp-q-ans').forEach(el => {
+        responses.push({ question: el.getAttribute('data-q'), answer: el.value.trim() });
+      });
+
+      const appRecord = {
+        id: 'APP-' + Math.floor(100000 + Math.random() * 900000),
+        roleId: role.id,
+        roleTitle: role.title,
+        pillar: role.pillar,
+        name: document.getElementById('fapp-name').value.trim(),
+        email: document.getElementById('fapp-email').value.trim(),
+        phone: document.getElementById('fapp-phone').value.trim(),
+        experience: document.getElementById('fapp-exp').value,
+        portfolio: document.getElementById('fapp-portfolio').value.trim(),
+        coverStatement: document.getElementById('fapp-cover').value.trim(),
+        responses,
+        status: 'Under Review',
+        submittedAt: new Date().toLocaleDateString()
+      };
+      state.jobApplications.unshift(appRecord);
+      persistState();
+      renderHeaderControls();
+
+      openGlobalModal(`
+        <div class="text-center py-6 space-y-3">
+          <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto font-extrabold text-2xl">&#10003;</div>
+          <span class="font-mono text-xs font-bold text-[#0054A6]">REFERENCE: ${appRecord.id}</span>
+          <h3 class="text-2xl font-extrabold text-[#243242]">Application Submitted</h3>
+          <p class="text-sm text-slate-600 max-w-md mx-auto">Your formal application for <strong>${role.title}</strong> has been sent to CEO Lucas Nawakan.</p>
+          <button onclick="closeGlobalModal()" class="mt-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-[#243242]">Done</button>
+        </div>
+      `);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. JOIN US & CONTACT FORM SUBMISSIONS
+    // -----------------------------------------------------------------------
+    function submitJoinRequest(e) {
+      e.preventDefault();
+      state.joinRequests.unshift({
+        id: 'JOIN-' + Date.now(),
+        name: document.getElementById('join-name').value.trim(),
+        email: document.getElementById('join-email').value.trim(),
+        phone: document.getElementById('join-phone').value.trim(),
+        track: document.getElementById('join-track').value,
+        bio: document.getElementById('join-bio').value.trim(),
+        status: 'Pending',
+        date: new Date().toLocaleDateString()
+      });
+      persistState();
+      renderHeaderControls();
+      e.target.reset();
+      document.getElementById('join-us-success').classList.remove('hidden');
+      showToast('Join Us request sent to Admin.');
+    }
+
+    function submitContactMessage(e) {
+      e.preventDefault();
+      state.contactMessages.unshift({
+        id: 'MSG-' + Date.now(),
+        name: document.getElementById('contact-name').value.trim(),
+        email: document.getElementById('contact-email').value.trim(),
+        phone: document.getElementById('contact-phone').value.trim(),
+        interest: document.getElementById('contact-interest').value,
+        message: document.getElementById('contact-message').value.trim(),
+        resolved: false,
+        date: new Date().toLocaleString()
+      });
+      persistState();
+      renderHeaderControls();
+      e.target.reset();
+      document.getElementById('contact-page-success').classList.remove('hidden');
+      showToast('Message delivered to SOLV-EX.');
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. MEMBER PORTAL (PROFILE PHOTO, STATUS & DIRECT MESSAGING WITH ADMIN)
+    // -----------------------------------------------------------------------
+    function renderMemberPortal() {
+      if (!currentUser) return;
+      document.getElementById('member-portal-title').textContent = `Welcome, ${currentUser.name}`;
+
+      let dirty = false;
+      state.memberMessages.forEach(m => {
+        if (m.memberId === currentUser.id && m.sender === 'admin' && !m.readByMember) {
+          m.readByMember = true;
+          dirty = true;
+        }
+      });
+      if (dirty) { persistState(); renderHeaderControls(); }
+
+      const myMsgs = state.memberMessages.filter(m => m.memberId === currentUser.id);
+      const myJoins = state.joinRequests.filter(r => r.email.toLowerCase() === currentUser.email.toLowerCase());
+      const myApps = state.jobApplications.filter(a => a.email.toLowerCase() === currentUser.email.toLowerCase());
+
+      document.getElementById('member-portal-body').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-4 space-y-6">
+            <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft">
+              <div class="flex items-center gap-4 mb-5">
+                ${renderAvatar(currentUser.name, currentUser.photo, 'w-16 h-16')}
+                <div>
+                  <span class="px-2.5 py-0.5 rounded bg-sky-50 text-[#0054A6] font-mono text-[10px] font-bold uppercase">SOLV-EX MEMBER</span>
+                  <h2 class="text-lg font-extrabold text-[#243242] mt-1">${currentUser.name}</h2>
+                  <p class="text-xs text-slate-500">${currentUser.email}</p>
+                </div>
+              </div>
+              <div class="text-xs space-y-2 border-t border-slate-100 pt-4">
+                <div><strong class="text-slate-500">Focus Area:</strong> ${currentUser.focusArea || 'General'}</div>
+                <div><strong class="text-slate-500">Member Since:</strong> ${currentUser.joinedAt}</div>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <label class="block text-xs font-bold text-slate-700 mb-2">Upload Profile Picture</label>
+                <input type="file" accept="image/*" onchange="uploadMemberOwnPhoto(this)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-50 file:text-[#0054A6]" />
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft space-y-3">
+              <h3 class="text-base font-extrabold text-[#243242]">My Request & Application Status</h3>
+              ${myJoins.length === 0 && myApps.length === 0 ? `<p class="text-xs text-slate-500">No Join Us requests or Career applications linked to ${currentUser.email}.</p>` : ''}
+              ${myJoins.map(r => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex justify-between items-center">
+                  <span class="font-bold">Join Us: ${r.track}</span>
+                  <span class="px-2 py-0.5 rounded bg-sky-100 text-[#0054A6] font-bold">${r.status}</span>
+                </div>
+              `).join('')}
+              ${myApps.map(a => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex justify-between items-center">
+                  <span class="font-bold">${a.roleTitle}</span>
+                  <span class="px-2 py-0.5 rounded bg-orange-100 text-[#F58220] font-bold">${a.status}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 bg-white rounded-3xl p-7 border border-slate-200 shadow-soft flex flex-col justify-between min-h-[420px]">
+            <div>
+              <div class="pb-4 border-b border-slate-200">
+                <h3 class="text-lg font-extrabold text-[#243242]">Direct Messages With CEO Lucas Nawakan</h3>
+                <p class="text-xs text-slate-500">Private direct channel with SOLV-EX executive leadership</p>
+              </div>
+              <div class="py-5 space-y-3 max-h-80 overflow-y-auto">
+                ${myMsgs.length === 0 ? `<div class="text-center py-12 text-xs text-slate-400">No messages yet. Write below to message CEO Lucas Nawakan.</div>` : myMsgs.map(m => `
+                  <div class="flex ${m.sender === 'member' ? 'justify-end' : 'justify-start'}">
+                    <div class="max-w-md rounded-2xl px-4 py-3 text-xs ${m.sender === 'member' ? 'bg-[#0054A6] text-white' : 'bg-slate-100 text-slate-800 border border-slate-200'}">
+                      <div class="font-bold text-[10px] opacity-80 mb-1">${m.sender === 'member' ? currentUser.name : 'Lucas Nawakan (CEO)'} • ${m.timestamp}</div>
+                      <div>${m.text}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <form onsubmit="sendMemberMessageToAdmin(event)" class="pt-4 border-t border-slate-200 flex gap-3">
+              <input required id="member-chat-input" type="text" placeholder="Type your message to Lucas Nawakan..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-[#0054A6]" />
+              <button type="submit" class="px-6 py-3 rounded-xl text-xs font-bold text-white bg-[#243242] hover:bg-[#0054A6]">Send</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function uploadMemberOwnPhoto(input) {
+      if (!input.files || !input.files[0] || !currentUser) return;
+      resizeImageFile(input.files[0], dataUrl => {
+        const rec = state.users.find(u => u.id === currentUser.id);
+        if (rec) {
+          rec.photo = dataUrl;
+          currentUser = rec;
+          persistState();
+          renderMemberPortal();
+          showToast('Profile picture updated.');
+        }
+      });
+    }
+
+    function sendMemberMessageToAdmin(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const inp = document.getElementById('member-chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      state.memberMessages.push({
+        id: 'mm-' + Date.now(),
+        memberId: currentUser.id,
+        memberName: currentUser.name,
+        sender: 'member',
+        text,
+        timestamp: new Date().toLocaleString(),
+        readByMember: true,
+        readByAdmin: false
+      });
+      persistState();
+      renderMemberPortal();
+      showToast('Message sent to Lucas Nawakan.');
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. SOLV-EX ADMIN COMMAND CENTER (ALL 8 EXECUTIVE MANAGEMENT TABS)
+    // -----------------------------------------------------------------------
+    function setAdminTab(tab) {
+      activeAdminTab = tab;
+      renderAdminCenter();
+    }
+
+    function renderAdminCenter() {
+      if (!currentUser || currentUser.role !== 'admin') return;
+
+      document.getElementById('cnt-join').textContent = state.joinRequests.filter(r => r.status === 'Pending').length;
+      document.getElementById('cnt-contact').textContent = state.contactMessages.filter(m => !m.resolved).length;
+      document.getElementById('cnt-apps').textContent = state.jobApplications.length;
+
+      document.querySelectorAll('.atab-btn').forEach(b => {
+        b.className = b.getAttribute('data-atab') === activeAdminTab
+          ? 'atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#243242] text-white shadow-sm'
+          : 'atab-btn px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:border-[#0054A6]';
+      });
+
+      const panel = document.getElementById('admin-panel-container');
+
+      // TAB 1: JOIN US REQUESTS (ACCEPT & GRANT MEMBERSHIP OR DECLINE)
+      if (activeAdminTab === 'join') {
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-xl font-extrabold text-[#243242]">Join Us Requests</h2>
+              <p class="text-xs text-slate-500">Approve incoming Join Us requests to grant SOLV-EX membership or assign them to a seat.</p>
+            </div>
+            ${state.joinRequests.length === 0 ? `<div class="bg-white rounded-2xl p-10 border border-slate-200 text-center text-sm text-slate-500">No Join Us requests submitted yet.</div>` : `
+              <div class="space-y-4">
+                ${state.joinRequests.map(req => `
+                  <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-base font-extrabold text-[#243242]">${req.name}</span>
+                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${req.status === 'Accepted' ? 'bg-emerald-100 text-emerald-800' : req.status === 'Declined' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'}">${req.status}</span>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-0.5">${req.email} &bull; Tel: ${req.phone} &bull; Track: <strong>${req.track}</strong> &bull; ${req.date}</div>
+                      </div>
+                      <div class="flex gap-2">
+                        <button onclick="acceptJoinAndGrantMember('${req.id}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">Accept & Grant Membership</button>
+                        <button onclick="declineJoinReq('${req.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-50 text-red-700 hover:bg-red-100">Decline</button>
+                      </div>
+                    </div>
+                    <p class="text-sm text-slate-600 bg-slate-50 p-3.5 rounded-xl">${req.bio}</p>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // TAB 2: CONTACT MESSAGES INBOX
+      else if (activeAdminTab === 'messages') {
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-xl font-extrabold text-[#243242]">Contact Messages Inbox</h2>
+              <p class="text-xs text-slate-500">Inquiries and quote requests sent through the SOLV-EX Contact page.</p>
+            </div>
+            ${state.contactMessages.length === 0 ? `<div class="bg-white rounded-2xl p-10 border border-slate-200 text-center text-sm text-slate-500">No contact messages received yet.</div>` : `
+              <div class="space-y-4">
+                ${state.contactMessages.map(m => `
+                  <div class="bg-white rounded-2xl p-6 border ${m.resolved ? 'border-slate-200 opacity-75' : 'border-[#0054A6]'} shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="font-extrabold text-[#243242]">${m.name}</span>
+                          <span class="px-2.5 py-0.5 rounded bg-sky-50 text-[#0054A6] text-xs font-bold">${m.interest}</span>
+                          ${m.resolved ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">RESOLVED</span>' : '<span class="px-2 py-0.5 rounded bg-orange-100 text-[#F58220] text-[10px] font-bold">OPEN</span>'}
+                        </div>
+                        <div class="text-xs text-slate-500 mt-0.5">${m.email} ${m.phone ? '&bull; Tel: ' + m.phone : ''} &bull; ${m.date}</div>
+                      </div>
+                      <div class="flex gap-2">
+                        <a href="mailto:${m.email}?subject=Re: SOLV-EX Inquiry (${encodeURIComponent(m.interest)})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-[#0054A6] hover:bg-[#0054A6] hover:text-white">Reply via Email</a>
+                        <button onclick="toggleContactResolve('${m.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-600 hover:text-white">${m.resolved ? 'Reopen' : 'Mark Resolved'}</button>
+                        <button onclick="removeContactMsg('${m.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-red-600">Delete</button>
+                      </div>
+                    </div>
+                    <p class="text-sm text-slate-700 bg-slate-50 p-4 rounded-xl">${m.message}</p>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // TAB 3: PRODUCTS & SOLUTIONS MANAGER (ADD OR DELETE SOLUTIONS)
+      else if (activeAdminTab === 'products') {
+        panel.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <h3 class="text-lg font-extrabold text-[#243242]">Add New Product / Solution</h3>
+              <form onsubmit="adminAddProduct(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Product / Solution Title *</label>
+                  <input required id="new-prd-title" type="text" placeholder="e.g., SOLV-EX SmartPay Gateway" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Category *</label>
+                    <select id="new-prd-cat" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs">
+                      <option value="Consumer & Business Tools">Consumer & Business Tools</option>
+                      <option value="AI & Automation">AI & Automation</option>
+                      <option value="Enterprise Systems">Enterprise Systems</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Badge Label *</label>
+                    <input required id="new-prd-badge" type="text" placeholder="e.g., NEW LAUNCH" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Tagline / Value Proposition *</label>
+                  <input required id="new-prd-tagline" type="text" placeholder="Short compelling consumer description" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Target Audience *</label>
+                    <input required id="new-prd-audience" type="text" placeholder="e.g., SMEs & Consumers" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Pricing / Model *</label>
+                    <input required id="new-prd-pricing" type="text" placeholder="e.g., Monthly / Custom" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Technical Specs *</label>
+                  <input required id="new-prd-specs" type="text" placeholder="e.g., Cloud-Hosted • 99.98% Uptime • Mobile Ready" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Key Consumer Benefits (one per line) *</label>
+                  <textarea required id="new-prd-benefits" rows="3" placeholder="Fast 5-minute setup&#10;Automated daily reports&#10;24/7 SOLV-EX reliability" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl text-xs font-bold text-white bg-[#243242] hover:bg-[#0054A6]">Publish Product to Live Site</button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <h3 class="text-lg font-extrabold text-[#243242]">Active Products & Solutions (${state.products.length})</h3>
+              ${state.products.map(p => `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 flex items-start justify-between gap-4">
+                  <div>
+                    <span class="px-2 py-0.5 rounded bg-sky-50 text-[#0054A6] font-mono text-[10px] font-bold">${p.category} • ${p.badge}</span>
+                    <h4 class="text-base font-extrabold text-[#243242] mt-1">${p.title}</h4>
+                    <p class="text-xs text-slate-600 mt-1">${p.tagline}</p>
+                  </div>
+                  <button onclick="adminDeleteProduct('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-red-600 hover:bg-red-600 hover:text-white shrink-0">Delete</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // TAB 4: CASE STUDIES MANAGER (ADD, EDIT, DELETE)
+      else if (activeAdminTab === 'cases') {
+        panel.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <h3 id="cs-form-heading" class="text-lg font-extrabold text-[#243242]">Add New Case Study</h3>
+              <form onsubmit="adminSaveCaseStudy(event)" class="space-y-3">
+                <input type="hidden" id="edit-cs-id" value="" />
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Case Study Title *</label>
+                  <input required id="cs-title" type="text" placeholder="e.g., Automated Retail Inventory Sync" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Sector *</label>
+                    <input required id="cs-sector" type="text" placeholder="e.g., Enterprise Systems" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Headline Metric *</label>
+                    <input required id="cs-metric" type="text" placeholder="e.g., -55% Cost" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">The Problem *</label>
+                  <textarea required id="cs-problem" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Think-Build-Solve Approach *</label>
+                  <textarea required id="cs-approach" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Measurable Outcome *</label>
+                  <input required id="cs-outcome" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                </div>
+                <div class="flex gap-2">
+                  <button type="submit" class="flex-1 py-3 rounded-xl text-xs font-bold text-white bg-[#243242] hover:bg-[#0054A6]">Save Case Study</button>
+                  <button type="button" onclick="resetCaseStudyForm()" class="px-4 py-3 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <h3 class="text-lg font-extrabold text-[#243242]">Published Case Studies (${state.caseStudies.length})</h3>
+              ${state.caseStudies.map(c => `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-2">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold">${c.sector} • ${c.metric}</span>
+                      <h4 class="text-base font-extrabold text-[#243242] mt-1">${c.title}</h4>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                      <button onclick="adminLoadCaseForEdit('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-[#0054A6]">Edit</button>
+                      <button onclick="adminDeleteCaseStudy('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-red-600">Delete</button>
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-600">${c.outcome}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // TAB 5: ABOUT US TEAM & PROFILE PHOTOS (UPLOAD PHOTO / ASSIGN 12 ROLES)
+      else if (activeAdminTab === 'team') {
+        panel.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-xl font-extrabold text-[#243242]">About Us Team & Profile Photos</h2>
+              <p class="text-xs text-slate-500">Upload profile pictures (via image file or URL) and assign or edit team members across all 12 SOLV-EX roles.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${state.roles.map(r => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded bg-slate-100 text-[#243242] font-mono text-[10px] font-bold uppercase">${r.pillar}</span>
+                    <span class="text-xs font-bold text-[#0054A6]">${r.title}</span>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    ${renderAvatar(r.memberName, r.memberPhoto, 'w-14 h-14')}
+                    <div class="flex-1 space-y-2">
+                      <input id="t-name-${r.id}" type="text" value="${r.memberName || ''}" placeholder="Leave blank if Unassigned" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold" />
+                      <input id="t-photo-url-${r.id}" type="text" value="${r.memberPhoto && !r.memberPhoto.startsWith('data:') ? r.memberPhoto : ''}" placeholder="Or paste profile photo URL..." class="w-full px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Upload Profile Photo File</label>
+                    <input type="file" accept="image/*" onchange="adminUploadRolePhoto(this, '${r.id}')" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-50 file:text-[#0054A6]" />
+                  </div>
+                  <div>
+                    <textarea id="t-bio-${r.id}" rows="2" placeholder="Member executive bio..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs">${r.memberBio || ''}</textarea>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="adminSaveRoleMember('${r.id}')" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-[#243242] hover:bg-[#0054A6]">Save Seat Details</button>
+                    ${r.id !== 'role-ceo' && r.memberName ? `<button onclick="adminClearRoleMember('${r.id}')" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">Unassign</button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // TAB 6: DIRECT 1-ON-1 MEMBER MESSAGING
+      else if (activeAdminTab === 'chat') {
+        const members = state.users.filter(u => u.role !== 'admin');
+        if (!activeChatMemberId && members.length > 0) activeChatMemberId = members[0].id;
+        const targetMember = members.find(m => m.id === activeChatMemberId);
+        const thread = targetMember ? state.memberMessages.filter(m => m.memberId === targetMember.id) : [];
+
+        panel.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+              <h3 class="text-base font-extrabold text-[#243242]">SOLV-EX Member Accounts (${members.length})</h3>
+              ${members.length === 0 ? `<p class="text-xs text-slate-500">No member accounts registered yet. When members sign up or are accepted via Join Us, they appear here.</p>` : `
+                <div class="space-y-2">
+                  ${members.map(m => `
+                    <button onclick="activeChatMemberId='${m.id}'; renderAdminCenter()" class="w-full text-left p-3 rounded-xl border flex items-center gap-3 ${m.id === activeChatMemberId ? 'bg-sky-50 border-[#0054A6]' : 'bg-slate-50 border-slate-200'}">
+                      ${renderAvatar(m.name, m.photo, 'w-10 h-10')}
+                      <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-[#243242] truncate">${m.name}</div>
+                        <div class="text-[11px] text-slate-500 truncate">${m.email}</div>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+
+            <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between min-h-[400px]">
+              ${!targetMember ? `<div class="my-auto text-center text-sm text-slate-400">Select a registered SOLV-EX member to send a direct message.</div>` : `
+                <div>
+                  <div class="pb-3 border-b border-slate-200">
+                    <div class="text-sm font-extrabold text-[#243242]">Direct Message With ${targetMember.name}</div>
+                    <div class="text-xs text-slate-500">${targetMember.email} &bull; ${targetMember.focusArea || 'Member'}</div>
+                  </div>
+                  <div class="py-4 space-y-3 max-h-72 overflow-y-auto">
+                    ${thread.length === 0 ? `<div class="text-center py-10 text-xs text-slate-400">No messages yet with ${targetMember.name}.</div>` : thread.map(msg => `
+                      <div class="flex ${msg.sender === 'admin' ? 'justify-end' : 'justify-start'}">
+                        <div class="max-w-md rounded-2xl px-4 py-3 text-xs ${msg.sender === 'admin' ? 'bg-[#243242] text-white' : 'bg-slate-100 text-slate-800 border border-slate-200'}">
+                          <div class="font-bold text-[10px] opacity-75 mb-1">${msg.sender === 'admin' ? 'Lucas Nawakan (CEO)' : targetMember.name} • ${msg.timestamp}</div>
+                          <div>${msg.text}</div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+                <form onsubmit="adminSendDirectMessage(event, '${targetMember.id}', '${targetMember.name.replace(/'/g, "\\'")}')" class="pt-3 border-t border-slate-200 flex gap-3">
+                  <input required id="admin-chat-input" type="text" placeholder="Write a direct message to ${targetMember.name}..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+                  <button type="submit" class="px-6 py-3 rounded-xl text-xs font-bold text-white bg-[#F58220] hover:opacity-95">Send</button>
+                </form>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      // TAB 7: INNOVATION HUB & SITE UPDATES
+      else if (activeAdminTab === 'innovation') {
+        panel.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <h3 class="text-lg font-extrabold text-[#243242]">Publish to Innovation Hub</h3>
+              <form onsubmit="adminPublishInsight(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Post Title *</label>
+                  <input required id="ins-title" type="text" placeholder="e.g., SOLV-EX v3.5 Product Release" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Category *</label>
+                  <select id="ins-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm">
+                    <option value="Product Updates">Product Updates</option>
+                    <option value="Research">Research</option>
+                    <option value="Thought Leadership">Thought Leadership</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Short Summary *</label>
+                  <input required id="ins-excerpt" type="text" placeholder="Brief summary shown on cards" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Full Update / Article Body *</label>
+                  <textarea required id="ins-body" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl text-xs font-bold text-white bg-[#0054A6] hover:bg-[#243242]">Publish Update</button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-6 space-y-6">
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-lg font-extrabold text-[#243242]">Live Site-Wide Announcement Ribbon</h3>
+                <input id="site-ribbon-input" type="text" value="${state.announcement.replace(/"/g, '&quot;')}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                <button onclick="adminUpdateSiteBanner()" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#243242]">Update Top Banner</button>
+              </div>
+
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-base font-extrabold text-[#243242]">Published Innovation Posts (${state.insights.length})</h3>
+                ${state.insights.map(p => `
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-[10px] font-bold text-[#F58220] uppercase">${p.category} • ${p.date}</div>
+                      <div class="text-xs font-extrabold text-[#243242]">${p.title}</div>
+                    </div>
+                    <button onclick="adminDeleteInsight('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 text-red-600">Delete</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // TAB 8: CAREERS & ROLE-SPECIFIC APPLICATIONS
+      else if (activeAdminTab === 'careers') {
+        panel.innerHTML = `
+          <div class="space-y-10">
+            <!-- Announce New Role / Edit Screening Questions -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-lg font-extrabold text-[#243242]">Announce New Open Role & Form</h3>
+                <form onsubmit="adminAnnounceNewRole(event)" class="space-y-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Role Title *</label>
+                    <input required id="nr-title" type="text" placeholder="e.g., Data & Security Analyst" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Pillar *</label>
+                      <select id="nr-pillar" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs">
+                        <option value="Executive Leadership">Executive Leadership</option>
+                        <option value="Think Pillar">Think Pillar</option>
+                        <option value="Build Pillar">Build Pillar</option>
+                        <option value="Solve Pillar">Solve Pillar</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-600 mb-1">Focus Area *</label>
+                      <input required id="nr-sub" type="text" placeholder="e.g., Security & Audits" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Role Description *</label>
+                    <textarea required id="nr-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs"></textarea>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Unique Role Screening Questions (one per line) *</label>
+                    <textarea required id="nr-questions" rows="3" placeholder="Question 1 specific to this role...&#10;Question 2 specific to this role..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs"></textarea>
+                  </div>
+                  <button type="submit" class="w-full py-3 rounded-xl text-xs font-bold text-white bg-[#243242] hover:bg-[#0054A6]">Announce Role & Publish Form</button>
+                </form>
+              </div>
+
+              <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="text-lg font-extrabold text-[#243242]">Manage Role Visibility on Careers Page</h3>
+                <div class="space-y-2 max-h-96 overflow-y-auto">
+                  ${state.roles.map(r => `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                      <div>
+                        <div class="text-xs font-extrabold text-[#243242]">${r.title}</div>
+                        <div class="text-[11px] text-slate-500">${r.pillar} &bull; ${r.questions ? r.questions.length : 2} unique screening questions</div>
+                      </div>
+                      <button onclick="adminToggleRoleOpen('${r.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${r.isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">
+                        ${r.isOpen ? 'Open (Accepting)' : 'Closed'}
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Submitted Formal Applications Review -->
+            <div class="space-y-4">
+              <h3 class="text-xl font-extrabold text-[#243242]">Submitted Formal Role Applications (${state.jobApplications.length})</h3>
+              ${state.jobApplications.length === 0 ? `<div class="bg-white rounded-2xl p-10 border border-slate-200 text-center text-sm text-slate-500">No formal career applications submitted yet.</div>` : `
+                <div class="space-y-4">
+                  ${state.jobApplications.map(app => `
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-3">
+                        <div>
+                          <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs font-bold text-[#0054A6]">${app.id}</span>
+                            <span class="px-2.5 py-0.5 rounded bg-orange-50 text-[#F58220] text-xs font-bold">${app.roleTitle}</span>
+                          </div>
+                          <h4 class="text-lg font-extrabold text-[#243242] mt-1">${app.name}</h4>
+                          <div class="text-xs text-slate-500">${app.email} &bull; Tel: ${app.phone} &bull; Exp: ${app.experience} &bull; Portfolio: ${app.portfolio}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <select onchange="adminUpdateAppStatus('${app.id}', this.value)" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold">
+                            ${['Under Review', 'Shortlisted', 'Interview', 'Selected', 'Declined'].map(st => `<option value="${st}" ${app.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                          </select>
+                        </div>
+                      </div>
+                      <div class="space-y-2">
+                        ${app.responses.map((resp, idx) => `
+                          <div class="p-3 rounded-xl bg-slate-50 text-xs">
+                            <div class="font-bold text-[#243242] mb-1">Q${idx + 1}: ${resp.question}</div>
+                            <div class="text-slate-700">${resp.answer}</div>
+                          </div>
+                        `).join('')}
+                        <div class="p-3 rounded-xl bg-sky-50/60 text-xs">
+                          <div class="font-bold text-[#0054A6] mb-1">Formal Cover Statement:</div>
+                          <div class="text-slate-700">${app.coverStatement}</div>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. ADMIN ACTION HANDLERS
+    // -----------------------------------------------------------------------
+    function acceptJoinAndGrantMember(reqId) {
+      const req = state.joinRequests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = 'Accepted';
+      // Ensure user account exists so Admin can immediately message them
+      if (!state.users.some(u => u.email.toLowerCase() === req.email.toLowerCase())) {
+        state.users.push({
+          id: 'usr-' + Date.now(),
+          name: req.name,
+          email: req.email,
+          password: 'SolvexMember2026!',
+          role: 'member',
+          title: 'SOLV-EX Member',
+          focusArea: req.track,
+          photo: '',
+          joinedAt: new Date().toISOString().split('T')[0]
+        });
+      }
+      persistState();
+      renderHeaderControls();
+      renderAdminCenter();
+      showToast(`Accepted ${req.name} & granted SOLV-EX membership.`);
+    }
+
+    function declineJoinReq(reqId) {
+      const req = state.joinRequests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = 'Declined';
+      persistState();
+      renderHeaderControls();
+      renderAdminCenter();
+      showToast('Join Us request marked as Declined.');
+    }
+
+    function toggleContactResolve(id) {
+      const m = state.contactMessages.find(x => x.id === id);
+      if (!m) return;
+      m.resolved = !m.resolved;
+      persistState();
+      renderHeaderControls();
+      renderAdminCenter();
+    }
+
+    function removeContactMsg(id) {
+      state.contactMessages = state.contactMessages.filter(x => x.id !== id);
+      persistState();
+      renderHeaderControls();
+      renderAdminCenter();
+      showToast('Message deleted.');
+    }
+
+    function adminAddProduct(e) {
+      e.preventDefault();
+      const benefits = document.getElementById('new-prd-benefits').value.split('\n').map(s => s.trim()).filter(Boolean);
+      state.products.unshift({
+        id: 'prd-' + Date.now(),
+        category: document.getElementById('new-prd-cat').value,
+        badge: document.getElementById('new-prd-badge').value.trim().toUpperCase(),
+        title: document.getElementById('new-prd-title').value.trim(),
+        tagline: document.getElementById('new-prd-tagline').value.trim(),
+        audience: document.getElementById('new-prd-audience').value.trim(),
+        specs: document.getElementById('new-prd-specs').value.trim(),
+        pricing: document.getElementById('new-prd-pricing').value.trim(),
+        benefits: benefits.length ? benefits : ['Reliable SOLV-EX performance']
+      });
+      persistState();
+      renderProductsCatalog();
+      renderAdminCenter();
+      showToast('New product/solution published!');
+    }
+
+    function adminDeleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      persistState();
+      renderProductsCatalog();
+      renderAdminCenter();
+      showToast('Solution removed.');
+    }
+
+    function adminSaveCaseStudy(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-cs-id').value;
+      const item = {
+        id: editId || 'cs-' + Date.now(),
+        title: document.getElementById('cs-title').value.trim(),
+        sector: document.getElementById('cs-sector').value.trim(),
+        metric: document.getElementById('cs-metric').value.trim(),
+        problem: document.getElementById('cs-problem').value.trim(),
+        approach: document.getElementById('cs-approach').value.trim(),
+        outcome: document.getElementById('cs-outcome').value.trim()
+      };
+      if (editId) {
+        const idx = state.caseStudies.findIndex(c => c.id === editId);
+        if (idx !== -1) state.caseStudies[idx] = item;
+      } else {
+        state.caseStudies.unshift(item);
+      }
+      persistState();
+      renderCaseStudies();
+      renderAdminCenter();
+      showToast(editId ? 'Case study updated.' : 'Case study added.');
+    }
+
+    function adminLoadCaseForEdit(id) {
+      const c = state.caseStudies.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('cs-form-heading').textContent = 'Edit Case Study';
+      document.getElementById('edit-cs-id').value = c.id;
+      document.getElementById('cs-title').value = c.title;
+      document.getElementById('cs-sector').value = c.sector;
+      document.getElementById('cs-metric').value = c.metric;
+      document.getElementById('cs-problem').value = c.problem;
+      document.getElementById('cs-approach').value = c.approach;
+      document.getElementById('cs-outcome').value = c.outcome;
+    }
+
+    function resetCaseStudyForm() {
+      document.getElementById('cs-form-heading').textContent = 'Add New Case Study';
+      document.getElementById('edit-cs-id').value = '';
+      document.getElementById('cs-title').value = '';
+      document.getElementById('cs-sector').value = '';
+      document.getElementById('cs-metric').value = '';
+      document.getElementById('cs-problem').value = '';
+      document.getElementById('cs-approach').value = '';
+      document.getElementById('cs-outcome').value = '';
+    }
+
+    function adminDeleteCaseStudy(id) {
+      state.caseStudies = state.caseStudies.filter(c => c.id !== id);
+      persistState();
+      renderCaseStudies();
+      renderAdminCenter();
+      showToast('Case study deleted.');
+    }
+
+    function adminUploadRolePhoto(input, roleId) {
+      if (!input.files || !input.files[0]) return;
+      resizeImageFile(input.files[0], dataUrl => {
+        const r = state.roles.find(x => x.id === roleId);
+        if (r) {
+          r.memberPhoto = dataUrl;
+          persistState();
+          renderAboutLeadershipAndRoles('ALL');
+          renderAdminCenter();
+          showToast(`Profile picture updated for ${r.title}.`);
+        }
+      });
+    }
+
+    function adminSaveRoleMember(roleId) {
+      const r = state.roles.find(x => x.id === roleId);
+      if (!r) return;
+      r.memberName = document.getElementById(`t-name-${roleId}`).value.trim();
+      const urlVal = document.getElementById(`t-photo-url-${roleId}`).value.trim();
+      if (urlVal) r.memberPhoto = urlVal;
+      r.memberBio = document.getElementById(`t-bio-${roleId}`).value.trim();
+      if (r.memberName && roleId !== 'role-ceo') r.isOpen = false;
+      persistState();
+      renderAboutLeadershipAndRoles('ALL');
+      renderCareersList();
+      renderAdminCenter();
+      showToast(`Updated ${r.title} on About Us.`);
+    }
+
+    function adminClearRoleMember(roleId) {
+      const r = state.roles.find(x => x.id === roleId);
+      if (!r || roleId === 'role-ceo') return;
+      r.memberName = '';
+      r.memberPhoto = '';
+      r.memberBio = '';
+      r.isOpen = true;
+      persistState();
+      renderAboutLeadershipAndRoles('ALL');
+      renderCareersList();
+      renderAdminCenter();
+      showToast(`Unassigned ${r.title}.`);
+    }
+
+    function adminSendDirectMessage(e, memberId, memberName) {
+      e.preventDefault();
+      const inp = document.getElementById('admin-chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      state.memberMessages.push({
+        id: 'mm-' + Date.now(),
+        memberId,
+        memberName,
+        sender: 'admin',
+        text,
+        timestamp: new Date().toLocaleString(),
+        readByMember: false,
+        readByAdmin: true
+      });
+      persistState();
+      renderAdminCenter();
+      showToast(`Message sent to ${memberName}.`);
+    }
+
+    function adminPublishInsight(e) {
+      e.preventDefault();
+      state.insights.unshift({
+        id: 'ins-' + Date.now(),
+        category: document.getElementById('ins-cat').value,
+        date: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+        title: document.getElementById('ins-title').value.trim(),
+        excerpt: document.getElementById('ins-excerpt').value.trim(),
+        body: document.getElementById('ins-body').value.trim()
+      });
+      persistState();
+      renderInnovationHub();
+      renderAdminCenter();
+      showToast('Published to Innovation Hub.');
+    }
+
+    function adminDeleteInsight(id) {
+      state.insights = state.insights.filter(p => p.id !== id);
+      persistState();
+      renderInnovationHub();
+      renderAdminCenter();
+      showToast('Post removed.');
+    }
+
+    function adminUpdateSiteBanner() {
+      const val = document.getElementById('site-ribbon-input').value.trim();
+      if (!val) return;
+      state.announcement = val;
+      document.getElementById('announcement-text').textContent = val;
+      persistState();
+      showToast('Top announcement banner updated.');
+    }
+
+    function adminAnnounceNewRole(e) {
+      e.preventDefault();
+      const qs = document.getElementById('nr-questions').value.split('\n').map(s => s.trim()).filter(Boolean);
+      state.roles.push({
+        id: 'role-' + Date.now(),
+        pillar: document.getElementById('nr-pillar').value,
+        subtitle: document.getElementById('nr-sub').value.trim(),
+        title: document.getElementById('nr-title').value.trim(),
+        memberName: '',
+        memberPhoto: '',
+        memberBio: '',
+        description: document.getElementById('nr-desc').value.trim(),
+        keyFocus: ['First-Principles Execution', 'SOLV-EX Quality Standards'],
+        isOpen: true,
+        questions: qs.length ? qs : ['Describe your qualifications for this role at SOLV-EX.']
+      });
+      persistState();
+      renderAboutLeadershipAndRoles('ALL');
+      renderCareersList();
+      renderAdminCenter();
+      showToast('New open role announced on Careers & About Us!');
+    }
+
+    function adminToggleRoleOpen(roleId) {
+      const r = state.roles.find(x => x.id === roleId);
+      if (!r) return;
+      r.isOpen = !r.isOpen;
+      persistState();
+      renderAboutLeadershipAndRoles('ALL');
+      renderCareersList();
+      renderAdminCenter();
+    }
+
+    function adminUpdateAppStatus(appId, status) {
+      const app = state.jobApplications.find(a => a.id === appId);
+      if (!app) return;
+      app.status = status;
+      persistState();
+      showToast(`Application ${appId} marked as ${status}.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 13. GLOBAL MODAL & INITIALIZATION
+    // -----------------------------------------------------------------------
+    function openGlobalModal(html) {
+      document.getElementById('global-modal-content').innerHTML = html;
+      document.getElementById('global-modal-backdrop').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeGlobalModal() {
+      document.getElementById('global-modal-backdrop').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeGlobalModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+    
+      setHeroStage('think');
+      renderHeaderControls();
+      renderProductsCatalog();
+      renderAboutLeadershipAndRoles('ALL');
+      renderCaseStudies();
+      renderInnovationHub();
+      renderDocsAndFaq();
+      renderCareersList();
+    });
+  </script>
+ <script>
+  (function setSolvexTabIcon() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#0B1120"/>
+      <g transform="translate(-24.5, 4.5) scale(0.5)">
+        <defs>
+          <linearGradient id="g" x1="65" y1="30" x2="145" y2="95" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00AEEF"/>
+            <stop offset="55%" stop-color="#0056B3"/>
+            <stop offset="100%" stop-color="#F7941D"/>
+          </linearGradient>
+          <linearGradient id="b" x1="75" y1="100" x2="165" y2="12" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0056B3"/>
+            <stop offset="32%" stop-color="#F15A24"/>
+            <stop offset="100%" stop-color="#FBB03B"/>
+          </linearGradient>
+        </defs>
+        <path d="M101 28.5L105.5 22H115.5L118.2 29.3C120.4 30.1 122.5 31.1 124.4 32.3L131.5 28.5L137.5 34.5L132.5 41.2L122.4 51.3C119.5 45.6 113.6 41.8 106.8 41.8C97.1 41.8 89.3 49.6 89.3 59.3C89.3 64.9 91.9 69.9 96 73.1L85.8 83.3C84.2 82.1 82.7 80.7 81.4 79.2L74.2 82.6L69.2 75.6L74.5 69.3C73.5 67.1 72.8 64.7 72.4 62.2L64.5 60.2V51.6L72.6 49.5C73.3 47 74.3 44.6 75.6 42.4L70.8 35.8L76.8 29.8L83.7 34.2C85.9 32.8 88.3 31.6 90.8 30.8L93.2 22.8H101V28.5Z" fill="url(#g)"/>
+        <path d="M138.2 46.8L145.8 48.8V57.4L138 59.5C137.4 62.1 136.4 64.6 135.1 66.9L140 73.6L134 79.6L127 75.1C124.8 76.6 122.4 77.8 119.8 78.6L117.5 86.6H108.9L106.7 78.7C104.2 78.1 101.8 77.2 99.6 76L109.7 65.9C115.6 64.5 120.1 59.3 120.5 53.1L131.6 42C133.1 43.8 134.3 45.8 135.2 47.9L138.2 46.8Z" fill="url(#g)"/>
+        <path d="M72 103L106.5 62.5H95.5L139.5 18.5L133.5 13.5L162 7L153.5 34.5L147.8 29.5L113.5 66.5H124.5L72 103Z" fill="url(#b)"/>
+      </g>
+    </svg>`;
+
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement('canvas');
+      canvas.width = 64;
+      canvas.height = 64;
+      canvas.getContext('2d').drawImage(img, 0, 0, 64, 64);
+      const link = document.getElementById('solvex-favicon');
+      if (link) link.href = canvas.toDataURL('image/png');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  })();
+</script>
+</body>
+</html>
